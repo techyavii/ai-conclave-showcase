@@ -10,7 +10,6 @@ import { useReveal } from "@/hooks/use-reveal";
 
 import heroBg from "@/assets/hero-ai.jpg";
 import aboutImg from "@/assets/about-ai.jpg";
-import nailoImg from "@/assets/nailo.jpg";
 import speakerPh from "@/assets/speaker-placeholder.jpg";
 import g1 from "@/assets/gallery-1.jpg";
 import g2 from "@/assets/gallery-2.jpg";
@@ -18,6 +17,9 @@ import g3 from "@/assets/gallery-3.jpg";
 import g4 from "@/assets/gallery-4.jpg";
 import g5 from "@/assets/gallery-5.jpg";
 import g6 from "@/assets/gallery-6.jpg";
+import nailoImg from "@/assets/NAILO_LOGO.png";
+import nepImg from "@/assets/NEP_Alignment.png";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -43,48 +45,115 @@ const NAV = [
   { label: "Contact", href: "#contact" },
 ];
 
+const delegateImage = (filename: string) => `/delegates/${filename}`;
+
 const SPEAKERS = [
-  { name: "Dr Ginu Rajan", designation: "Reader in Sensor Technologies, Cardiff School of Technologies", institution: "Cardiff Metropolitan University, UK", country: "UK" },
-  { name: "George A. Tsihrintzis", designation: "University of Piraeus", institution: "Greece", country: "Greece" },
-  { name: "Bhuvan Unhelkar", designation: "College of Business, University of South Florida", institution: "USA", country: "USA" },
-  { name: "Dr. Utku Kose", designation: "Suleyman Demirel University", institution: "Turkey", country: "Turkey" },
-  { name: "Zahid Akhtar, PhD", designation: "Department of Electrical and Computer Engineering, State University of New York Polytechnic Institute", institution: "USA", country: "USA" },
-  { name: "Akshi Kumar", designation: "Goldsmiths, University of London", institution: "UK", country: "UK" },
-  { name: "Veronica Greis Andia Flores", designation: "Director, INCUNALAB (Business Incubator), Universidad Nacional del Altiplano", institution: "Peru", country: "Peru" },
-  { name: "Fred Torres Cruz", designation: "Researcher & Innovation/Technology Management Specialist, Parque Científico y Tecnológico, Universidad Nacional del Altiplano", institution: "Peru", country: "Peru" },
+  { name: "Dr Ginu Rajan", designation: "Reader in Sensor Technologies, Cardiff School of Technologies", institution: "Cardiff Metropolitan University, UK", country: "UK", image: delegateImage("Ginu.jpeg") },
+  { name: "George A. Tsihrintzis", designation: "University of Piraeus", institution: "Greece", country: "Greece", image: delegateImage("GeorgeSir.jpeg") },
+  { name: "Bhuvan Unhelkar", designation: "College of Business, University of South Florida", institution: "USA", country: "USA", image: delegateImage("bhuvan_unhelkar.jpeg") },
+  { name: "Dr. Utku Kose", designation: "Suleyman Demirel University", institution: "Turkey", country: "Turkey", image: delegateImage("Utku_Kose.jpeg") },
+  { name: "Zahid Akhtar, PhD", designation: "Department of Electrical and Computer Engineering, State University of New York Polytechnic Institute", institution: "USA", country: "USA", image: delegateImage("Zahid-Akhtar.webp") },
+  { name: "Akshi Kumar", designation: "Goldsmiths, University of London", institution: "UK", country: "UK", image: delegateImage("akshi.jpeg") },
+  { name: "Veronica Greis Andia Flores", designation: "Director, INCUNALAB (Business Incubator), Universidad Nacional del Altiplano", institution: "Peru", country: "Peru", image: delegateImage("veronica.jpeg") },
+  { name: "Fred Torres Cruz", designation: "Researcher & Innovation/Technology Management Specialist, Parque Científico y Tecnológico, Universidad Nacional del Altiplano", institution: "Peru", country: "Peru", image: delegateImage("fred.jpeg") },
   { name: "Larisa Soldatova", designation: "Goldsmiths, University of London", institution: "UK", country: "UK" },
-  { name: "Jennifer George", designation: "Goldsmiths, University of London", institution: "UK", country: "UK" },
-  { name: "Marco Gillies", designation: "Goldsmiths, University of London", institution: "UK", country: "UK" },
-  { name: "Dr Rajkumar Rathore", designation: "Senior Lecturer in Computer Science & Programme Director MSc Computing and IT, Cardiff School of Technologies", institution: "Cardiff Metropolitan University, UK", country: "UK" },
-  { name: "Prof. Ali Kashif Bashir", designation: "Computer Networks and Cybersecurity", institution: "Manchester Metropolitan University, UK", country: "UK" },
-  { name: "Yu-Dong Zhang", designation: "University of Leicester", institution: "LE1 7RH, UK", country: "UK" },
-  { name: "Md Fashiar Rahman", designation: "THE UNIVERSITY OF TEXAS AT EL PASO", institution: "Texas, USA", country: "USA" },
-  { name: "S.M. Atikur Rahman", designation: "THE UNIVERSITY OF TEXAS AT EL PASO", institution: "Texas, USA", country: "USA" },
-  { name: "Jamie Ward", designation: "Goldsmiths, University of London", institution: "UK", country: "UK" },
-  { name: "Prof. Martin Reed", designation: "University of Essex", institution: "UK", country: "UK" },
-  { name: "Dr. Vishal Krishna Singh", designation: "University of Essex", institution: "UK", country: "UK" },
-  { name: "Iulian Ciocoiu", designation: "Gheorghe Asachi Technical University of Iasi, Romania", institution: "Romania", country: "Romania" },
-  { name: "Marius Hăgan", designation: "Gheorghe Asachi Technical University of Iasi, Romania", institution: "Romania", country: "Romania" },
-  { name: "S. Sudhindra, Pro Vice Chancellor", designation: "MAHE Dubai, UAE", institution: "UAE", country: "UAE" },
-  { name: "Balamurugan Balusamy", designation: "Manipal Academy of Higher Education, Dubai Campus", institution: "UAE", country: "UAE" },
+  { name: "Jennifer George", designation: "Goldsmiths, University of London", institution: "UK", country: "UK", image: delegateImage("Jennifer_George.jpeg") },
+  { name: "Marco Gillies", designation: "Goldsmiths, University of London", institution: "UK", country: "UK", image: delegateImage("Marc_Gillies.jpeg") },
+  { name: "Dr Rajkumar Rathore", designation: "Senior Lecturer in Computer Science & Programme Director MSc Computing and IT, Cardiff School of Technologies", institution: "Cardiff Metropolitan University, UK", country: "UK", image: delegateImage("Rajkumar.jpeg") },
+  { name: "Prof. Ali Kashif Bashir", designation: "Computer Networks and Cybersecurity", institution: "Manchester Metropolitan University, UK", country: "UK", image: delegateImage("Ali_Kashif_Bashir.jpeg") },
+  { name: "Yu-Dong Zhang", designation: "University of Leicester", institution: "LE1 7RH, UK", country: "UK", image: delegateImage("Yu-Dong.jpeg") },
+  { name: "Md Fashiar Rahman", designation: "THE UNIVERSITY OF TEXAS AT EL PASO", institution: "Texas, USA", country: "USA", image: delegateImage("Fashiar_Rahman.jpeg") },
+  { name: "S.M. Atikur Rahman", designation: "THE UNIVERSITY OF TEXAS AT EL PASO", institution: "Texas, USA", country: "USA", image: delegateImage("Atikur_Rahman.jpeg") },
+  { name: "Jamie Ward", designation: "Goldsmiths, University of London", institution: "UK", country: "UK", image: delegateImage("Jamie_Ward.jpeg") },
+  { name: "Prof. Martin Reed", designation: "University of Essex", institution: "UK", country: "UK", image: delegateImage("Martin_Reed.jpeg") },
+  { name: "Dr. Vishal Krishna Singh", designation: "University of Essex", institution: "UK", country: "UK", image: delegateImage("Vishal_Singh.jpg") },
+  { name: "Iulian Ciocoiu", designation: "Gheorghe Asachi Technical University of Iasi, Romania", institution: "Romania", country: "Romania", image: delegateImage("Iulian_Ciocoiu.jpeg") },
+  { name: "Marius Hăgan", designation: "Gheorghe Asachi Technical University of Iasi, Romania", institution: "Romania", country: "Romania", image: delegateImage("Marius_Hagan.jpeg") },
+  { name: "S. Sudhindra, Pro Vice Chancellor", designation: "MAHE Dubai, UAE", institution: "UAE", country: "UAE", image: delegateImage("S_Sudhindra.png") },
+  { name: "Balamurugan Balusamy", designation: "Manipal Academy of Higher Education, Dubai Campus", institution: "UAE", country: "UAE", image: delegateImage("Balamurugan_Balusamy.webp") },
 ];
 
-const COLLABORATIONS = [
-  "AFI", "AI Conclave",
-  "Cardiff Metropolitan University", "Goldsmiths, University of London",
-  "University of Piraeus", "University of South Florida",
-  "Suleyman Demirel University", "SUNY Polytechnic Institute",
-  "Universidad Nacional del Altiplano", "Manchester Metropolitan University",
-  "University of Leicester", "University of Texas at El Paso",
-  "University of Essex", "Gheorghe Asachi Technical University",
-  "MAHE Dubai", "Manipal Academy of Higher Education",
+
+export const experts = [
+  { name: "Amazon", category: "Tech", logo: "/logos/amazon.png" },
+  { name: "Amazon Web Services (AWS)", category: "Cloud", logo: "/logos/aws.png" },
+  { name: "Microsoft", category: "Tech", logo: "/logos/microsoft.png" },
+  { name: "Cisco Systems", category: "Networking", logo: "/logos/cisco.png" },
+  { name: "Tata Consultancy Services (TCS)", category: "IT Services", logo: "/logos/tcs.png" },
+  { name: "Infosys Limited", category: "IT Services", logo: "/logos/infosys.png" },
+  { name: "Cognizant", category: "IT Services", logo: "/logos/cognizant.png" },
+  { name: "Capgemini", category: "Consulting", logo: "/logos/capgemini.png" },
+  { name: "Accenture PLC", category: "Consulting", logo: "/logos/accenture.png" },
+  { name: "ServiceNow", category: "Cloud", logo: "/logos/servicenow.png" },
+  { name: "Moody’s Analytics", category: "Finance", logo: "/logos/moodys.png" },
+  { name: "Moody’s", category: "Finance", logo: "/logos/moodys.png" },
+  { name: "Expedia Group", category: "Travel", logo: "/logos/expedia.png" },
+  { name: "General Motors", category: "Automotive", logo: "/logos/gm.png" },
+  { name: "Meta", category: "Tech", logo: "/logos/meta.png" },
+  { name: "PayPal Inc.", category: "Fintech", logo: "/logos/paypal.png" },
+  { name: "Comcast Corporation", category: "Telecom", logo: "/logos/comcast.png" },
+  { name: "Capital One", category: "Finance", logo: "/logos/capitalone.png" },
+  { name: "Bank of America", category: "Finance", logo: "/logos/bankofamerica.png" },
+  { name: "Citi", category: "Finance", logo: "/logos/citi.png" },
+  { name: "ADP (Automatic Data Processing, Inc.)", category: "Enterprise", logo: "/logos/adp.png" },
+  { name: "Raymond James & Associates", category: "Finance", logo: "/logos/raymondjames.png" },
+  { name: "Pearson Education Inc", category: "Education", logo: "/logos/pearson.png" },
+  { name: "AMD", category: "Semiconductor", logo: "/logos/amd.png" },
+  { name: "Snowflake", category: "Data", logo: "/logos/snowflake.png" },
+  { name: "DocuSign", category: "SaaS", logo: "/logos/docusign.png" },
+  { name: "Nordstrom", category: "Retail", logo: "/logos/nordstrom.png" },
+  { name: "Mastercard International", category: "Fintech", logo: "/logos/mastercard.png" },
+  { name: "T-Mobile USA", category: "Telecom", logo: "/logos/tmobile.png" },
+  { name: "Dell Technologies", category: "Hardware", logo: "/logos/dell.png" },
+  { name: "Intuit", category: "Fintech", logo: "/logos/intuit.png" },
+  { name: "Amdocs", category: "Telecom", logo: "/logos/amdocs.png" },
+  { name: "CVS Aetna", category: "Healthcare", logo: "/logos/cvs.png" },
+  { name: "Cigna Healthcare", category: "Healthcare", logo: "/logos/cigna.png" },
+  { name: "Elevance Health", category: "Healthcare", logo: "/logos/elevance.png" },
+  { name: "Allymar Health", category: "Healthcare", logo: "/logos/allymar.png" },
+  { name: "Optum Service Inc. (UHG)", category: "Healthcare", logo: "/logos/optum.png" },
+  { name: "USAA", category: "Finance", logo: "/logos/usaa.png" },
+  { name: "Western Alliance Bank", category: "Finance", logo: "/logos/westernalliance.png" },
+  { name: "WaFd Bank", category: "Finance", logo: "/logos/wafd.png" },
+  { name: "Marriott International", category: "Hospitality", logo: "/logos/marriott.png" },
+  { name: "Munich Reinsurance", category: "Insurance", logo: "/logos/munichre.png" },
+  { name: "Brightspring Health Services", category: "Healthcare", logo: "/logos/brightspring.png" },
+  { name: "Rewards Network", category: "Fintech", logo: "/logos/rewardsnetwork.png" },
+  { name: "Climatec", category: "Engineering", logo: "/logos/climatec.png" },
+  { name: "Bosch", category: "Engineering", logo: "/logos/bosch.png" },
+  { name: "Coforge", category: "IT Services", logo: "/logos/coforge.png" },
+  { name: "Synechron Inc.", category: "Consulting", logo: "/logos/synechron.png" },
+  { name: "Anaqua Inc", category: "SaaS", logo: "/logos/anaqua.png" },
+  { name: "Sparient Inc.", category: "Consulting", logo: "/logos/sparient.png" },
+  { name: "YASH Technologies Inc.", category: "IT Services", logo: "/logos/yash.png" },
+  { name: "Broadridge Financials", category: "Fintech", logo: "/logos/broadridge.png" },
+  { name: "Upshop", category: "Retail Tech", logo: "/logos/upshop.png" },
+  { name: "BDO Digital", category: "Consulting", logo: "/logos/bdo.png" },
+  { name: "Grey Orange", category: "Robotics", logo: "/logos/greyorange.png" },
+  { name: "Box Inc", category: "Cloud", logo: "/logos/box.png" },
+  { name: "Artnet Worldwide Corporation", category: "Art Tech", logo: "/logos/artnet.png" },
+  { name: "Steven Madden Ltd.", category: "Retail", logo: "/logos/stevemadden.png" },
+  { name: "Axalta Coating Systems LLC", category: "Manufacturing", logo: "/logos/axalta.png" },
+  { name: "O.C. Tanner", category: "Enterprise", logo: "/logos/octanner.png" },
+  { name: "Marelli North America", category: "Automotive", logo: "/logos/marelli.png" }
 ];
 
-const PARTNERS = [
-  "IBM", "Microsoft", "Google", "NVIDIA", "Intel", "Oracle",
-  "Accenture", "Deloitte", "TCS", "Infosys", "Wipro", "HCL",
-  "Cognizant", "Capgemini", "Amazon Web Services", "Meta",
-  "Adobe", "Salesforce", "Cisco", "Dell Technologies",
+const HACKATHON_COLLABORATORS = [
+  { name: "Cardiff Metropolitan University", logo: "/hackathon-collaborators/cardiff.png" },
+  { name: "Suleyman Demirel University", logo: "/hackathon-collaborators/demirel.jpeg" },
+  { name: "DNTU", logo: "/hackathon-collaborators/DNTU.jpg" },
+  { name: "INCUNA", logo: "/hackathon-collaborators/INCUNA.jpeg" },
+  { name: "University of Leicester", logo: "/hackathon-collaborators/leicester.png" },
+  { name: "MAHE", logo: "/hackathon-collaborators/MAHE.png" },
+  { name: "Manchester Metropolitan University", logo: "/hackathon-collaborators/manchester.png" },
+  { name: "University of Piraeus", logo: "/hackathon-collaborators/piraeus.jpeg" },
+  { name: "UOPI", logo: "/hackathon-collaborators/uopi.jpg" },
+  { name: "SUNY Polytechnic Institute", logo: "/hackathon-collaborators/suny.jpg" },
+  { name: "Universidad Nacional del Altiplano", logo: "/hackathon-collaborators/UNAP.jpeg" },
+  { name: "University of London", logo: "/hackathon-collaborators/UniversityOfLondon.png" },
+  { name: "University of South Florida", logo: "/hackathon-collaborators/USouthFlorida-green-logo.png" },
+  { name: "University of Texas at El Paso", logo: "/hackathon-collaborators/utep.jpeg" },
+  { name: "UT Georgia", logo: "/hackathon-collaborators/UTGA.jpg" },
 ];
 
 const EVENTS = [
@@ -377,12 +446,12 @@ function Speakers() {
             <div className="relative">
               <div className="absolute inset-0 rounded-full bg-brand-gradient blur-md opacity-40" />
               <img
-                src={speakerPh}
+                src={s.image ?? speakerPh}
                 alt={s.name}
                 loading="lazy"
                 width={600}
                 height={600}
-                className="relative h-24 w-24 rounded-full object-cover ring-4 ring-white shadow-glow"
+                className="relative h-28 w-28 sm:h-32 sm:w-32 rounded-full object-cover ring-4 ring-white shadow-glow"
               />
             </div>
             <h3 className="mt-5 font-display text-lg font-bold text-ink leading-tight">{s.name}</h3>
@@ -400,30 +469,42 @@ function Speakers() {
 
 /* ---------------- Collaborations ---------------- */
 function Collaborations() {
-  const doubled = [...COLLABORATIONS, ...COLLABORATIONS];
   return (
     <Section id="collaborations">
-      <div className="text-center max-w-3xl mx-auto reveal">
+      <div className="max-w-3xl mx-auto text-center reveal">
         <Eyebrow>Previous Collaborations</Eyebrow>
-        <Heading>Trusted by <span className="text-gradient">World-Class</span> Institutions</Heading>
+
+        <Heading>
+          Trusted by{" "}
+          <span className="text-gradient">World-Class</span> Institutions
+        </Heading>
+
+        <p className="mt-4 text-muted-foreground">
+          Proud to have collaborated with leading organizations, universities,
+          and technology partners across hackathons, conferences, and research
+          initiatives.
+        </p>
       </div>
-      <div className="mt-12 relative overflow-hidden reveal">
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-background to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-background to-transparent z-10" />
-        <div className="flex gap-6 animate-marquee">
-          {doubled.map((c, i) => (
-            <div key={i} className="shrink-0 min-w-[240px] card-premium px-6 py-6 flex items-center justify-center text-center">
-              <span className="font-display font-semibold text-ink">{c}</span>
+
+      <div className="mt-14 reveal">
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {HACKATHON_COLLABORATORS.map((c, index) => (
+            <div
+              key={index}
+              className="card-premium group flex h-36 flex-col items-center justify-center rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+            >
+              <img
+                src={c.logo}
+                alt={c.name}
+                className="mb-4 h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-110"
+              />
+
+              <span className="text-center font-display font-semibold text-ink">
+                {c.name}
+              </span>
             </div>
           ))}
         </div>
-      </div>
-      <div className="mt-8 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {COLLABORATIONS.slice(0, 8).map((c, i) => (
-          <div key={i} className="reveal card-premium p-5 flex items-center justify-center text-center min-h-[90px]" data-delay={i * 60}>
-            <span className="font-medium text-ink/80">{c}</span>
-          </div>
-        ))}
       </div>
     </Section>
   );
@@ -440,10 +521,26 @@ function Partners() {
           Enterprises and innovators partnering to advance global AI literacy.
         </p>
       </div>
-      <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-        {PARTNERS.map((p, i) => (
-          <div key={i} className="reveal card-premium min-h-[100px] flex items-center justify-center p-4 text-center" data-delay={i * 30}>
-            <span className="font-display font-semibold text-ink/85">{p}</span>
+      <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+        {experts.map((collab, i) => (
+          <div key={i} className="reveal flex-col card-premium min-h-[120px] flex items-center justify-center p-4 text-center" data-delay={i * 30}>
+            <img
+              src={collab.logo}
+              alt={collab.name}
+              loading="lazy"
+              onError={(e) => {
+                // fallback to a collaborator logo if the intended logo is missing
+                try {
+                  const el = e.currentTarget as HTMLImageElement;
+                  el.onerror = null;
+                  el.src = HACKATHON_COLLABORATORS[i % HACKATHON_COLLABORATORS.length].logo;
+                } catch (err) {
+                  /* ignore */
+                }
+              }}
+              className="max-h-16 object-contain"
+            />
+            <div className="mt-2 text-sm font-medium text-ink">{collab.name}</div>
           </div>
         ))}
       </div>
@@ -452,72 +549,317 @@ function Partners() {
 }
 
 /* ---------------- Nailo ---------------- */
+// function Nailo() {
+//   const cards = [
+//     { title: "Collaboration with Goldsmith's University of London", icon: GraduationCap },
+//     { title: "Exam in December", icon: Calendar },
+//     { title: "Syllabus", icon: BookOpen },
+//     { title: "Alignment with NEP 2020", icon: Award },
+//   ];
+//   return (
+//     <Section id="nailo" className="relative overflow-hidden">
+//       <div className="absolute inset-0 bg-hero-gradient" />
+//       <Particles />
+//       <div className="relative">
+//         <div className="text-center max-w-3xl mx-auto reveal">
+//           <span className="inline-flex items-center gap-2 rounded-full glass-dark px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/90">
+//             <Sparkles className="h-3.5 w-3.5 text-violet" /> Nailo
+//           </span>
+//           <h2 className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white">
+//             The <span className="text-gradient">Nailo</span> Initiative
+//           </h2>
+//           <p className="mt-5 text-lg text-white/75">
+//             A globally aligned AI literacy programme designed to prepare learners for the intelligent economy.
+//           </p>
+//         </div>
+
+//         <div className="mt-14 grid lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
+//           <div className="reveal-left">
+//             <div className="rounded-[2rem] overflow-hidden shadow-glow border border-white/10">
+//               <img src={nailoImg} alt="Nailo AI literacy" loading="lazy" width={1400} height={1000} className="w-full h-auto" />
+//             </div>
+//           </div>
+//           <div className="reveal-right grid sm:grid-cols-2 gap-5">
+//             {cards.map((c, i) => (
+//               <div key={i} className="glass-dark rounded-2xl p-6 hover-lift group" data-delay={i * 80}>
+//                 <div className="grid h-12 w-12 place-items-center rounded-xl bg-brand-gradient shadow-glow">
+//                   <c.icon className="h-6 w-6 text-white" />
+//                 </div>
+//                 <h3 className="mt-5 font-display text-lg font-semibold text-white leading-snug">{c.title}</h3>
+//               </div>
+//             ))}
+//           </div>
+//         </div>
+
+//         {/* Announcement */}
+//         <div className="mt-14 reveal">
+//           <div className="relative rounded-3xl overflow-hidden p-8 sm:p-10 bg-brand-gradient shadow-glow">
+//             <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-white/20 blur-3xl" />
+//             <div className="relative flex flex-col md:flex-row items-start md:items-center gap-6 justify-between">
+//               <div className="flex items-start gap-4">
+//                 <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/20 backdrop-blur">
+//                   <Trophy className="h-7 w-7 text-white" />
+//                 </div>
+//                 <div className="min-w-0">
+//                   <div className="text-xs uppercase tracking-widest text-white/80 font-semibold">Special Announcement</div>
+//                   <h3 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
+//                     Nailo Award Ceremony will be held during AI Conclave 2027
+//                   </h3>
+//                 </div>
+//               </div>
+//               <a href="https://nailo.in" target="_blank" rel="noreferrer" className="shrink-0 btn-ghost-light btn-ghost-light-hover !bg-white/90 !text-primary !border-white">
+//                 Explore More <ArrowUpRight className="h-4 w-4" />
+//               </a>
+//             </div>
+//           </div>
+//         </div>
+//       </div>
+//     </Section>
+//   );
+// }
+
 function Nailo() {
-  const cards = [
-    { title: "Collaboration with Goldsmith's University of London", icon: GraduationCap },
-    { title: "Exam in December", icon: Calendar },
-    { title: "Syllabus", icon: BookOpen },
-    { title: "Alignment with NEP 2020", icon: Award },
+  const infoCards = [
+    {
+      title: "Academic Collaborator",
+      value: "Goldsmiths, University of London",
+      icon: GraduationCap,
+    },
+    {
+      title: "Examination Date",
+      value: "20 December 2026",
+      icon: Calendar,
+    },
+    {
+      title: "Aligned With",
+      value: "National Education Policy (NEP) 2020",
+      icon: Award,
+    },
+    {
+      title: "Award Ceremony",
+      value: "AI Conclave 2027",
+      icon: Trophy,
+    },
   ];
+
+  const junior = [
+    "Computational Logic & Reasoning",
+    "AI & Technology Awareness",
+    "Creativity & Prompt Thinking",
+    "Achiever's Section",
+  ];
+
+  const senior = [
+    "Computational Thinking & Algorithmic Logic",
+    "Applied Artificial Intelligence",
+    "AI Ethics & Responsible Technology",
+    "Achiever's Section",
+  ];
+
   return (
-    <Section id="nailo" className="relative overflow-hidden">
+    <section id="nailo" className="py-20 sm:py-28 relative overflow-hidden">
       <div className="absolute inset-0 bg-hero-gradient" />
+
       <Particles />
-      <div className="relative">
-        <div className="text-center max-w-3xl mx-auto reveal">
-          <span className="inline-flex items-center gap-2 rounded-full glass-dark px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/90">
-            <Sparkles className="h-3.5 w-3.5 text-violet" /> Nailo
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
+        {/* Header */}
+        <div className="mx-auto max-w-3xl text-center reveal">
+          <span className="inline-flex items-center gap-2 rounded-full glass-dark px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white/90">
+            <Sparkles className="h-4 w-4 text-violet" />
+            National AI Literacy Olympiad
           </span>
-          <h2 className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white">
-            The <span className="text-gradient">Nailo</span> Initiative
+
+          <h2 className="mt-5 font-display text-5xl font-bold text-white sm:text-6xl">
+            The <span className="text-gradient">NAILO</span> Initiative
           </h2>
-          <p className="mt-5 text-lg text-white/75">
-            A globally aligned AI literacy programme designed to prepare learners for the intelligent economy.
+
+          <p className="mt-6 text-lg leading-8 text-white/75">
+            The National AI Literacy Olympiad (NAILO) is an AI literacy
+            initiative that empowers students with computational thinking,
+            artificial intelligence awareness, responsible AI practices, and
+            future-ready skills. The programme is academically collaborated
+            with <strong>Goldsmiths, University of London</strong> and aligns
+            with the vision of India's <strong>National Education Policy
+            (NEP) 2020</strong>.
           </p>
         </div>
 
-        <div className="mt-14 grid lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
+        {/* Hero */}
+        <div className="mt-16 grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
           <div className="reveal-left">
-            <div className="rounded-[2rem] overflow-hidden shadow-glow border border-white/10">
-              <img src={nailoImg} alt="Nailo AI literacy" loading="lazy" width={1400} height={1000} className="w-full h-auto" />
+            <div className="overflow-hidden rounded-[2rem] border border-white/10 shadow-glow">
+              <img
+                src={nailoImg}
+                alt="NAILO"
+                className="w-full object-cover"
+              />
             </div>
           </div>
-          <div className="reveal-right grid sm:grid-cols-2 gap-5">
-            {cards.map((c, i) => (
-              <div key={i} className="glass-dark rounded-2xl p-6 hover-lift group" data-delay={i * 80}>
-                <div className="grid h-12 w-12 place-items-center rounded-xl bg-brand-gradient shadow-glow">
-                  <c.icon className="h-6 w-6 text-white" />
+
+          <div className="grid gap-5 sm:grid-cols-2 reveal-right">
+            {infoCards.map((card, index) => (
+              <div
+                key={index}
+                className="glass-dark rounded-3xl p-6 hover-lift"
+              >
+                <div className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-gradient shadow-glow">
+                  <card.icon className="h-7 w-7 text-white" />
                 </div>
-                <h3 className="mt-5 font-display text-lg font-semibold text-white leading-snug">{c.title}</h3>
+
+                <h3 className="mt-5 text-lg font-semibold text-white">
+                  {card.title}
+                </h3>
+
+                <p className="mt-2 text-white/70">{card.value}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Announcement */}
-        <div className="mt-14 reveal">
-          <div className="relative rounded-3xl overflow-hidden p-8 sm:p-10 bg-brand-gradient shadow-glow">
-            <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-white/20 blur-3xl" />
-            <div className="relative flex flex-col md:flex-row items-start md:items-center gap-6 justify-between">
-              <div className="flex items-start gap-4">
-                <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/20 backdrop-blur">
-                  <Trophy className="h-7 w-7 text-white" />
+        {/* Syllabus */}
+        <div className="mt-24 reveal">
+          <div className="text-center">
+            <h3 className="font-display text-4xl font-bold text-white">
+              Olympiad Syllabus
+            </h3>
+
+            <p className="mt-3 text-white/70">
+              Designed to develop AI literacy, computational thinking and
+              responsible innovation.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-8 lg:grid-cols-2">
+            {/* Junior */}
+            <div className="glass-dark rounded-3xl p-8">
+              <div className="flex items-center gap-3">
+                <BookOpen className="h-8 w-8 text-violet" />
+
+                <h4 className="text-2xl font-bold text-white">
+                  Junior Olympiad
+                </h4>
+              </div>
+
+              <div className="mt-8 space-y-5">
+                {junior.map((item, index) => (
+                  <div
+                    key={index}
+                    className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 text-violet shrink-0" />
+
+                    <div>
+                      <div className="text-sm text-white/50">
+                        Section {String.fromCharCode(65 + index)}
+                      </div>
+
+                      <div className="font-medium text-white">{item}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Senior */}
+            <div className="glass-dark rounded-3xl p-8">
+              <div className="flex items-center gap-3">
+                <BookOpen className="h-8 w-8 text-violet" />
+
+                <h4 className="text-2xl font-bold text-white">
+                  Senior Olympiad
+                </h4>
+              </div>
+
+              <div className="mt-8 space-y-5">
+                {senior.map((item, index) => (
+                  <div
+                    key={index}
+                    className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 text-violet shrink-0" />
+
+                    <div>
+                      <div className="text-sm text-white/50">
+                        Section {String.fromCharCode(65 + index)}
+                      </div>
+
+                      <div className="font-medium text-white">{item}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* NEP */}
+        <div className="mt-24 reveal">
+          <div className="text-center">
+            <h3 className="font-display text-4xl font-bold text-white">
+              NAILO & NEP 2020
+            </h3>
+
+            <p className="mt-4 max-w-3xl mx-auto text-white/70">
+              NAILO directly supports the objectives of India's National
+              Education Policy 2020 by promoting AI literacy, critical
+              thinking, innovation, ethics, multidisciplinary learning,
+              technology integration, and career readiness.
+            </p>
+          </div>
+
+          <div className="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white shadow-glow">
+            <img
+              src={nepImg}
+              alt="NAILO supports NEP 2020"
+              className="w-full"
+            />
+          </div>
+        </div>
+
+        {/* Award Banner */}
+        <div className="mt-24 reveal">
+          <div className="relative overflow-hidden rounded-[2rem] bg-brand-gradient p-10 shadow-glow">
+            <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/20 blur-3xl" />
+
+            <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex gap-5">
+                <div className="grid h-16 w-16 place-items-center rounded-2xl bg-white/20">
+                  <Trophy className="h-8 w-8 text-white" />
                 </div>
-                <div className="min-w-0">
-                  <div className="text-xs uppercase tracking-widest text-white/80 font-semibold">Special Announcement</div>
-                  <h3 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
-                    Nailo Award Ceremony will be held during AI Conclave 2027
+
+                <div>
+                  <div className="text-sm uppercase tracking-widest text-white/80">
+                    Special Announcement
+                  </div>
+
+                  <h3 className="mt-2 text-3xl font-bold text-white">
+                    NAILO Award Ceremony
                   </h3>
+
+                  <p className="mt-3 max-w-2xl text-white/85">
+                    Winners of the National AI Literacy Olympiad will be
+                    felicitated during <strong>AI Conclave 2027</strong>,
+                    celebrating excellence in Artificial Intelligence,
+                    innovation and computational thinking.
+                  </p>
                 </div>
               </div>
-              <a href="https://nailo.in" target="_blank" rel="noreferrer" className="shrink-0 btn-ghost-light btn-ghost-light-hover !bg-white/90 !text-primary !border-white">
-                Explore More <ArrowUpRight className="h-4 w-4" />
+
+              <a
+                href="https://www.nailolympiad.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost-light flex items-center gap-2 !bg-white !text-primary"
+              >
+                Explore Official Website
+                <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
           </div>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
