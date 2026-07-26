@@ -10,43 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as NAILORouteImport } from './routes/NAILO'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const NAILORoute = NAILORouteImport.update({
-  id: '/NAILO',
-  path: '/NAILO',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/NAILO': typeof NAILORoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/NAILO': typeof NAILORoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/NAILO': typeof NAILORoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/NAILO'
+  fullPaths: '/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/NAILO'
-  id: '__root__' | '/' | '/NAILO'
+  to: '/'
+  id: '__root__' | '/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  NAILORoute: typeof NAILORoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,19 +48,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/NAILO': {
-      id: '/NAILO'
-      path: '/NAILO'
-      fullPath: '/NAILO'
-      preLoaderRoute: typeof NAILORouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  NAILORoute: NAILORoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

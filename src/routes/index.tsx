@@ -5,6 +5,7 @@ import {
   Rocket, GraduationCap, Award, BookOpen, Package, Building2, Newspaper, Trophy, Lightbulb,
   Users, Globe2, Network, Presentation, Brain, Star, ChevronRight,
   Linkedin, Twitter, Instagram, Facebook, Youtube,
+  Check,
 } from "lucide-react";
 import { useReveal } from "@/hooks/use-reveal";
 
@@ -747,7 +748,7 @@ function Nailo() {
                     key={index}
                     className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4"
                   >
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 text-violet shrink-0" />
+                    <Check className="mt-0.5 h-5 w-5 text-violet shrink-0" />
 
                     <div>
                       <div className="text-sm text-white/50">
@@ -777,7 +778,7 @@ function Nailo() {
                     key={index}
                     className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4"
                   >
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 text-violet shrink-0" />
+                    <Check className="mt-0.5 h-5 w-5 text-violet shrink-0" />
 
                     <div>
                       <div className="text-sm text-white/50">
