@@ -43,7 +43,7 @@ const NAV = [
   { label: "Industry Partners", href: "#partners" },
   { label: "Nailo", href: "#nailo" },
   { label: "Events", href: "#events" },
-  { label: "Contact", href: "#contact" },
+  // { label: "Contact", href: "#contact" },
 ];
 
 const delegateImage = (filename: string) => `/delegates/${filename}`;
@@ -194,9 +194,9 @@ function Home() {
       <Nailo />
       <Events />
       <WhyAttend />
-      <Gallery />
+      {/* <Gallery /> */}
       <CTA />
-      <Contact />
+      {/* <Contact /> */}
       <Footer />
     </div>
   );
@@ -922,37 +922,37 @@ function WhyAttend() {
 }
 
 /* ---------------- Gallery ---------------- */
-function Gallery() {
-  return (
-    <Section>
-      <div className="text-center max-w-3xl mx-auto reveal">
-        <Eyebrow>Gallery</Eyebrow>
-        <Heading>Moments from <span className="text-gradient">the Stage</span></Heading>
-      </div>
-      <div className="mt-14 grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
-        {GALLERY.map((img, i) => (
-          <div
-            key={i}
-            className={`reveal relative overflow-hidden rounded-2xl shadow-card group ${
-              i === 0 ? "md:col-span-2 md:row-span-2" : ""
-            }`}
-            data-delay={i * 60}
-          >
-            <img
-              src={img}
-              alt="Conference gallery"
-              loading="lazy"
-              width={1200}
-              height={900}
-              className="h-full w-full object-cover aspect-[4/3] transition-transform duration-700 group-hover:scale-110"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-          </div>
-        ))}
-      </div>
-    </Section>
-  );
-}
+// function Gallery() {
+//   return (
+//     <Section>
+//       <div className="text-center max-w-3xl mx-auto reveal">
+//         <Eyebrow>Gallery</Eyebrow>
+//         <Heading>Moments from <span className="text-gradient">the Stage</span></Heading>
+//       </div>
+//       <div className="mt-14 grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+//         {GALLERY.map((img, i) => (
+//           <div
+//             key={i}
+//             className={`reveal relative overflow-hidden rounded-2xl shadow-card group ${
+//               i === 0 ? "md:col-span-2 md:row-span-2" : ""
+//             }`}
+//             data-delay={i * 60}
+//           >
+//             <img
+//               src={img}
+//               alt="Conference gallery"
+//               loading="lazy"
+//               width={1200}
+//               height={900}
+//               className="h-full w-full object-cover aspect-[4/3] transition-transform duration-700 group-hover:scale-110"
+//             />
+//             <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+//           </div>
+//         ))}
+//       </div>
+//     </Section>
+//   );
+// }
 
 /* ---------------- CTA ---------------- */
 function CTA() {
@@ -981,69 +981,69 @@ function CTA() {
 }
 
 /* ---------------- Contact ---------------- */
-function Contact() {
-  return (
-    <Section id="contact" className="bg-gradient-to-b from-primary/5 to-white">
-      <div className="text-center max-w-3xl mx-auto reveal">
-        <Eyebrow>Contact</Eyebrow>
-        <Heading>Let's <span className="text-gradient">Connect</span></Heading>
-      </div>
-      <div className="mt-14 grid lg:grid-cols-[1fr_1.2fr] gap-10">
-        <div className="reveal-left space-y-5">
-          {[
-            { icon: MapPin, label: "Location", value: "AI Conclave 2027 Venue, India" },
-            { icon: Calendar, label: "Event Date", value: "28th March 2027" },
-            { icon: Mail, label: "Email", value: "info@aiconclave2027.com" },
-            { icon: Phone, label: "Phone", value: "+91 00000 00000" },
-          ].map((c) => (
-            <div key={c.label} className="card-premium p-5 flex items-start gap-4">
-              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-gradient shadow-glow">
-                <c.icon className="h-5 w-5 text-white" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">{c.label}</div>
-                <div className="mt-1 font-medium text-ink">{c.value}</div>
-              </div>
-            </div>
-          ))}
-          <div className="rounded-2xl overflow-hidden border border-primary/10 shadow-card">
-            <iframe
-              title="Map"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=77.5%2C12.9%2C77.6%2C13.0&layer=mapnik"
-              className="w-full h-64 border-0"
-              loading="lazy"
-            />
-          </div>
-        </div>
+// function Contact() {
+//   return (
+//     <Section id="contact" className="bg-gradient-to-b from-primary/5 to-white">
+//       <div className="text-center max-w-3xl mx-auto reveal">
+//         <Eyebrow>Contact</Eyebrow>
+//         <Heading>Let's <span className="text-gradient">Connect</span></Heading>
+//       </div>
+//       <div className="mt-14 grid lg:grid-cols-[1fr_1.2fr] gap-10">
+//         <div className="reveal-left space-y-5">
+//           {[
+//             { icon: MapPin, label: "Location", value: "AI Conclave 2027 Venue, India" },
+//             { icon: Calendar, label: "Event Date", value: "28th March 2027" },
+//             { icon: Mail, label: "Email", value: "info@aiconclave2027.com" },
+//             { icon: Phone, label: "Phone", value: "+91 00000 00000" },
+//           ].map((c) => (
+//             <div key={c.label} className="card-premium p-5 flex items-start gap-4">
+//               <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-gradient shadow-glow">
+//                 <c.icon className="h-5 w-5 text-white" />
+//               </div>
+//               <div className="min-w-0">
+//                 <div className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">{c.label}</div>
+//                 <div className="mt-1 font-medium text-ink">{c.value}</div>
+//               </div>
+//             </div>
+//           ))}
+//           <div className="rounded-2xl overflow-hidden border border-primary/10 shadow-card">
+//             <iframe
+//               title="Map"
+//               src="https://www.openstreetmap.org/export/embed.html?bbox=77.5%2C12.9%2C77.6%2C13.0&layer=mapnik"
+//               className="w-full h-64 border-0"
+//               loading="lazy"
+//             />
+//           </div>
+//         </div>
 
-        <form
-          className="reveal-right card-premium p-8 space-y-5"
-          onSubmit={(e) => { e.preventDefault(); alert("Thanks — we'll be in touch shortly."); }}
-        >
-          <div className="grid sm:grid-cols-2 gap-5">
-            <Field label="Full Name" placeholder="Jane Doe" />
-            <Field label="Email" placeholder="you@company.com" type="email" />
-          </div>
-          <div className="grid sm:grid-cols-2 gap-5">
-            <Field label="Phone" placeholder="+91 00000 00000" />
-            <Field label="Organization" placeholder="Your institution" />
-          </div>
-          <div>
-            <label className="text-sm font-semibold text-ink">Message</label>
-            <textarea
-              rows={5}
-              placeholder="Tell us how you'd like to participate…"
-              className="mt-2 w-full rounded-xl border border-primary/15 bg-white px-4 py-3 text-ink placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-violet transition"
-            />
-          </div>
-          <button type="submit" className="btn-hero btn-hero-hover w-full">
-            Send Message <ArrowRight className="h-4 w-4" />
-          </button>
-        </form>
-      </div>
-    </Section>
-  );
-}
+//         <form
+//           className="reveal-right card-premium p-8 space-y-5"
+//           onSubmit={(e) => { e.preventDefault(); alert("Thanks — we'll be in touch shortly."); }}
+//         >
+//           <div className="grid sm:grid-cols-2 gap-5">
+//             <Field label="Full Name" placeholder="Jane Doe" />
+//             <Field label="Email" placeholder="you@company.com" type="email" />
+//           </div>
+//           <div className="grid sm:grid-cols-2 gap-5">
+//             <Field label="Phone" placeholder="+91 00000 00000" />
+//             <Field label="Organization" placeholder="Your institution" />
+//           </div>
+//           <div>
+//             <label className="text-sm font-semibold text-ink">Message</label>
+//             <textarea
+//               rows={5}
+//               placeholder="Tell us how you'd like to participate…"
+//               className="mt-2 w-full rounded-xl border border-primary/15 bg-white px-4 py-3 text-ink placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-violet transition"
+//             />
+//           </div>
+//           <button type="submit" className="btn-hero btn-hero-hover w-full">
+//             Send Message <ArrowRight className="h-4 w-4" />
+//           </button>
+//         </form>
+//       </div>
+//     </Section>
+//   );
+// }
 
 const Field: FC<{ label: string; placeholder: string; type?: string }> = ({ label, placeholder, type = "text" }) => (
   <div>
