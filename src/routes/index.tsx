@@ -1091,14 +1091,14 @@ function Footer() {
               ))}
             </ul>
           </div>
-          <div>
+          {/* <div>
             <h4 className="font-display text-white font-semibold">Get in Touch</h4>
             <ul className="mt-5 space-y-3 text-sm text-white/70">
               <li className="flex items-start gap-2"><Calendar className="h-4 w-4 mt-0.5 text-violet" /> 28th March 2027</li>
               <li className="flex items-start gap-2"><Mail className="h-4 w-4 mt-0.5 text-violet" /> info@aiconclave2027.com</li>
               <li className="flex items-start gap-2"><Phone className="h-4 w-4 mt-0.5 text-violet" /> +91 00000 00000</li>
             </ul>
-          </div>
+          </div> */}
         </div>
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/60">
           <p>© 2027 AI Conclave 2027. All rights reserved.</p>
