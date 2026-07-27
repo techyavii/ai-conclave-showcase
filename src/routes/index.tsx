@@ -26,9 +26,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "AI Conclave 2027 — AI Literacy Summit | 28 March 2027" },
-      { name: "description", content: "AI Conclave 2027 unites global universities, industry pioneers and innovators for an international summit on AI Literacy on 28th March 2027." },
+      { name: "description", content: "AI Conclave 2027 unites global universities, industry pioneers and innovators for an international conclave on AI Literacy on 28th March 2027." },
       { property: "og:title", content: "AI Conclave 2027 — AI Literacy Summit" },
-      { property: "og:description", content: "A premier international AI Literacy summit — speakers from Cardiff Metropolitan, Goldsmiths, Piraeus, USF, Leicester, Essex, MAHE and more." },
+      { property: "og:description", content: "A premier international AI Literacy conclave — speakers from Cardiff Metropolitan, Goldsmiths, Piraeus, USF, Leicester, Essex, MAHE and more." },
     ],
   }),
   component: Home,
@@ -41,7 +41,7 @@ const NAV = [
   { label: "Speakers", href: "#speakers" },
   { label: "Collaborations", href: "#collaborations" },
   { label: "Industry Partners", href: "#partners" },
-  { label: "Nailo", href: "#nailo" },
+  { label: "NAILO", href: "#nailo" },
   { label: "Events", href: "#events" },
   // { label: "Contact", href: "#contact" },
 ];
@@ -1071,7 +1071,7 @@ function Footer() {
               <span className="font-display text-xl font-bold text-white">AI Conclave <span className="text-gradient">2027</span></span>
             </div>
             <p className="mt-5 max-w-md text-white/70 leading-relaxed">
-              A landmark international summit advancing AI Literacy for a global generation of learners, leaders and innovators.
+              A landmark international conclave advancing AI Literacy for a global generation of learners, leaders and innovators.
             </p>
             <div className="mt-6 flex items-center gap-3">
               {[Linkedin, Twitter, Instagram, Facebook, Youtube].map((I, i) => (
