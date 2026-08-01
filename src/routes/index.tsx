@@ -308,6 +308,10 @@ function Hero() {
             <Calendar className="h-4 w-4 text-violet" />
             <span className="text-sm sm:text-base font-medium">28th March 2027</span>
           </div>
+          <div className="mt-3 inline-flex items-center gap-2 rounded-full glass-dark px-5 py-2.5 text-white/95">
+            <MapPin className="h-4 w-4 text-violet" />
+            <span className="text-sm sm:text-base font-medium">Radisson Blu, Dwarka, New Delhi (Tentative Venue)</span>
+          </div>
           <p className="mt-8 max-w-xl text-base sm:text-lg text-white/75 leading-relaxed">
             A landmark global gathering of professors, researchers, industry pioneers,
             innovators and students — advancing AI Literacy for the world of tomorrow.
