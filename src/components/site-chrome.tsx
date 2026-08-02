@@ -1,4 +1,4 @@
-import { useEffect, useState, type FC, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FC, type ReactNode } from "react";
 import {
   Menu, X, ArrowRight, Mail,
   Linkedin, Twitter, Instagram, Facebook, Youtube,
@@ -36,6 +36,45 @@ export const Eyebrow: FC<{ children: ReactNode }> = ({ children }) => (
 export const Heading: FC<{ children: ReactNode; className?: string }> = ({ children, className = "" }) => (
   <h2 className={`mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink ${className}`}>{children}</h2>
 );
+
+/** Like Heading, but shrinks its font size (via ResizeObserver) so the text
+ * always stays on a single line, no matter the viewport width or copy length. */
+export const SingleLineHeading: FC<{ children: ReactNode; className?: string }> = ({ children, className = "" }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  useLayoutEffect(() => {
+    const container = containerRef.current;
+    const heading = headingRef.current;
+    if (!container || !heading) return;
+
+    const fit = () => {
+      heading.style.fontSize = "";
+      const containerWidth = container.clientWidth;
+      const naturalWidth = heading.scrollWidth;
+      if (containerWidth > 0 && naturalWidth > containerWidth) {
+        const baseSize = parseFloat(getComputedStyle(heading).fontSize);
+        heading.style.fontSize = `${(baseSize * containerWidth) / naturalWidth}px`;
+      }
+    };
+
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(container);
+    return () => ro.disconnect();
+  }, [children]);
+
+  return (
+    <div ref={containerRef} className="w-full">
+      <h2
+        ref={headingRef}
+        className={`mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink whitespace-nowrap ${className}`}
+      >
+        {children}
+      </h2>
+    </div>
+  );
+};
 
 /** For nav links that point at a hash on the home page ("/#about"): if we're
  * already on the home page, smooth-scroll instead of doing a full navigation. */

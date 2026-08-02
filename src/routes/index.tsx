@@ -215,7 +215,7 @@ const SPEAKER_COUNTRIES = [
 
 const VERTICALS = [
   {
-    title: "International AI Literacy Conference (AILC 2027)",
+    title: "International AI Literacy Conference (IAILC 2027)",
     icon: Presentation,
     description: "An International conference dedicated to advancing AI literacy, AI education, responsible AI and future-ready learning.",
     itemsLabel: "Featuring",

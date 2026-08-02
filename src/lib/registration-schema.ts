@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /** Mirrors the Signature Verticals on the homepage, plus Sponsors & Partnership. */
 export const VERTICAL_OPTIONS = [
-  "International AI Literacy Conference (AILC 2027)",
+  "International AI Literacy Conference (IAILC 2027)",
   "AI Product Launch Arena",
   "AI Startup & Innovation Showcase",
   "AI Book Launch & Author Forum",

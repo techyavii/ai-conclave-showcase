@@ -5,7 +5,7 @@ import {
   BookOpen, Globe2, CreditCard, Landmark, Presentation,
 } from "lucide-react";
 import { useReveal } from "@/hooks/use-reveal";
-import { Navbar, Footer, Section, Eyebrow, Heading, ICON_TINTS } from "@/components/site-chrome";
+import { Navbar, Footer, Section, Eyebrow, SingleLineHeading, ICON_TINTS } from "@/components/site-chrome";
 import {
   Accordion, AccordionItem, AccordionTrigger, AccordionContent,
 } from "@/components/ui/accordion";
@@ -13,8 +13,8 @@ import {
 export const Route = createFileRoute("/conference")({
   head: () => ({
     meta: [
-      { title: "Conference — AILC 2027 | AI Literacy Conclave 2027" },
-      { name: "description", content: "International AI Literacy Conference (AILC 2027): theme, objectives, call for papers, registration, publication, awards and advisory committee." },
+      { title: "Conference — IAILC 2027 | AI Literacy Conclave 2027" },
+      { name: "description", content: "International AI Literacy Conference (IAILC 2027): theme, objectives, call for papers, registration, publication, awards and advisory committee." },
     ],
   }),
   component: ConferencePage,
@@ -129,7 +129,7 @@ const IMPORTANT_DATES = [
   { label: "Paper Acceptance Notification", value: "30th December 2026" },
   { label: "Paper Registration Deadline", value: "15th January 2027" },
   { label: "Conference Date", value: "21st March 2027 (Online)" },
-  { label: "AI Literacy Conclave", value: "28th March 2027 — Radisson Blu, Dwarka, New Delhi (Tentative Venue). Only the best papers of AILC 2027 will be invited to participate." },
+  { label: "AI Literacy Conclave", value: "28th March 2027 — Radisson Blu, Dwarka, New Delhi (Tentative Venue). Only the best papers of IAILC 2027 will be invited to participate." },
 ];
 
 const TRACKS = [
@@ -320,10 +320,10 @@ function ConferencePage() {
       {/* Hero / Intro */}
       <Section className="pt-40 pb-16 text-center bg-gradient-to-b from-secondary/60 via-white to-white">
         <Eyebrow>Conference</Eyebrow>
-        <Heading>
-          International AI Literacy <span className="text-gradient">Conference (AILC 2027)</span>
-        </Heading>
-        <p className="mt-6 max-w-3xl mx-auto text-lg font-medium text-ink/70">
+        <SingleLineHeading>
+          International AI Literacy Conference<span className="text-gradient"> (IAILC 2027)</span>
+        </SingleLineHeading>
+        <p className="mt-6 max-w-3xl mx-auto text-lg text-blue-950 font-bold">
           Theme: Empowering Society through AI Literacy, Responsible Innovation and Digital Transformation
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -358,11 +358,11 @@ function ConferencePage() {
       <Section id="conf-about">
         <div className="max-w-3xl mx-auto reveal">
           <Eyebrow>About the Conference</Eyebrow>
-          <Heading className="text-3xl sm:text-4xl lg:text-5xl">
+          <SingleLineHeading className="text-3xl sm:text-4xl lg:text-4xl">
             A Global Platform for <span className="text-gradient">AI Literacy</span>
-          </Heading>
+          </SingleLineHeading>
           <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-            The International AI Literacy Conference (AILC 2027) is envisioned as a premier global
+            The International AI Literacy Conference (IAILC 2027) is envisioned as a premier global
             platform dedicated to advancing Artificial Intelligence literacy across education, industry,
             government, healthcareand society. The conference aims to bring together researchers,
             educators, policymakers, technology leaders, entrepreneurs, studentsand innovators to
@@ -371,7 +371,7 @@ function ConferencePage() {
           </p>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
             Unlike traditional AI conferences that primarily focus on algorithms and technical research,
-            AILC 2027 emphasizes AI literacy as a societal movement, ensuring that every individual—from
+            IAILC 2027 emphasizes AI literacy as a societal movement, ensuring that every individual—from
             school students to professionals and senior citizens—can understand, use, evaluateand
             benefit from AI responsibly.
           </p>
@@ -382,11 +382,11 @@ function ConferencePage() {
       <Section id="conf-objectives" className="bg-muted/40">
         <div className="max-w-3xl mx-auto reveal">
           <Eyebrow>Objectives</Eyebrow>
-          <Heading className="text-3xl sm:text-4xl lg:text-5xl">
-            What AILC 2027 <span className="text-gradient">Aims to Achieve</span>
-          </Heading>
+          <SingleLineHeading className="text-3xl sm:text-3xl lg:text-2xl">
+            What IAILC 2027 <span className="text-gradient">Aims to Achieve</span>
+          </SingleLineHeading>
           <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-            The International AI Literacy Conference (AILC 2027) aims to promote universal AI literacy by
+            The International AI Literacy Conference (IAILC 2027) aims to promote universal AI literacy by
             fostering awareness, understandingand responsible adoption of Artificial Intelligence across
             education, industry, governmentand society. The conference seeks to facilitate discussions on
             innovative AI education frameworks, best practices for integrating AI into teaching and learning,
@@ -395,7 +395,7 @@ function ConferencePage() {
             interdisciplinary research that addresses real-world challenges through AI-driven innovation.
           </p>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-            AILC 2027 will showcase cutting-edge AI technologies, research breakthroughsand practical
+            IAILC 2027 will showcase cutting-edge AI technologies, research breakthroughsand practical
             solutions that contribute to sustainable development and societal well-being. The conference also
             aims to strengthen collaboration among researchers, educators, industry leaders, entrepreneurs,
             policymakersand government agencies to accelerate knowledge exchange and innovation. By
@@ -411,11 +411,11 @@ function ConferencePage() {
       <Section id="conf-highlights">
         <div className="max-w-3xl mx-auto text-center reveal">
           <Eyebrow>Conference Highlights</Eyebrow>
-          <Heading className="text-3xl sm:text-4xl lg:text-5xl">
+          <SingleLineHeading className="text-3xl sm:text-4xl lg:text-4xl">
             A Vibrant, <span className="text-gradient">Immersive Experience</span>
-          </Heading>
+          </SingleLineHeading>
           <p className="mt-5 text-lg text-muted-foreground">
-            AILC 2027 brings together academia, industry, government, educators, innovatorsand students
+            IAILC 2027 brings together academia, industry, government, educators, innovatorsand students
             from around the world — learning from renowned experts, presenting cutting-edge research,
             engaging in hands-on learningand building meaningful collaborations.
           </p>
@@ -445,9 +445,9 @@ function ConferencePage() {
       <Section id="conf-dates" className="bg-muted/40">
         <div className="max-w-3xl mx-auto text-center reveal">
           <Eyebrow>Important Dates</Eyebrow>
-          <Heading className="text-3xl sm:text-4xl lg:text-5xl">
+          <SingleLineHeading className="text-3xl sm:text-4xl lg:text-4xl">
             Key <span className="text-gradient">Deadlines</span>
-          </Heading>
+          </SingleLineHeading>
         </div>
         <div className="mt-14 max-w-3xl mx-auto space-y-4">
           {IMPORTANT_DATES.map((d, i) => (
@@ -466,11 +466,11 @@ function ConferencePage() {
       <Section id="conf-cfp">
         <div className="max-w-3xl mx-auto text-center reveal">
           <Eyebrow>Call for Papers</Eyebrow>
-          <Heading className="text-3xl sm:text-4xl lg:text-5xl">
+          <SingleLineHeading className="text-3xl sm:text-4xl lg:text-4xl">
             12 Conference <span className="text-gradient">Tracks</span>
-          </Heading>
+          </SingleLineHeading>
           <p className="mt-5 text-lg text-muted-foreground">
-            AILC 2027 invites cutting-edge research papers across the following 12 tracks. Paper length
+            IAILC 2027 invites cutting-edge research papers across the following 12 tracks. Paper length
             should be a minimum of 4 pages and a maximum of 8 pages, in the format prescribed by the
             conference.
           </p>
@@ -560,9 +560,9 @@ function ConferencePage() {
       <Section id="conf-registration" className="bg-muted/40">
         <div className="max-w-3xl mx-auto text-center reveal">
           <Eyebrow>Registration</Eyebrow>
-          <Heading className="text-3xl sm:text-4xl lg:text-5xl">
-            Registration Fee for <span className="text-gradient">AILC 2027</span>
-          </Heading>
+          <SingleLineHeading className="text-3xl sm:text-4xl lg:text-4xl">
+            Registration Fee for <span className="text-gradient">IAILC 2027</span>
+          </SingleLineHeading>
           <p className="mt-5 text-lg text-muted-foreground">
             It is mandatory for at least one author of an accepted paper to register in order for the paper
             to appear in the proceedings and be included in the Technical Program. Fee includes listing the
@@ -616,15 +616,15 @@ function ConferencePage() {
       <Section id="conf-publication">
         <div className="max-w-3xl mx-auto text-center reveal">
           <Eyebrow>Publication</Eyebrow>
-          <Heading className="text-3xl sm:text-4xl lg:text-5xl">
+          <SingleLineHeading className="text-3xl sm:text-4xl lg:text-4xl">
             Conference <span className="text-gradient">Proceedings</span>
-          </Heading>
+          </SingleLineHeading>
           <div className="mt-10 reveal card-premium p-8 flex flex-col items-center gap-4 text-center">
             <div className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-gradient shadow-glow">
               <BookOpen className="h-7 w-7 text-white" />
             </div>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              All accepted papers of AILC 2027 will be published as proceedings by{" "}
+              All accepted papers of IAILC 2027 will be published as proceedings by{" "}
               <span className="font-semibold text-ink">DMPedia Lecture Notes in Multidisciplinary Research</span>.
             </p>
           </div>
@@ -635,15 +635,15 @@ function ConferencePage() {
       <Section id="conf-awards" className="bg-amber-50/40">
         <div className="max-w-3xl mx-auto text-center reveal">
           <Eyebrow>Awards</Eyebrow>
-          <Heading className="text-3xl sm:text-4xl lg:text-5xl">
+          <SingleLineHeading className="text-3xl sm:text-4xl lg:text-4xl">
             AI Literacy <span className="text-gradient">Awards</span>
-          </Heading>
+          </SingleLineHeading>
           <div className="mt-10 reveal card-premium p-8 flex flex-col items-center gap-4 text-center">
             <div className="grid h-14 w-14 place-items-center rounded-2xl bg-amber-100 text-amber-600">
               <Award className="h-7 w-7" />
             </div>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Award categories and details for AILC 2027 will be announced here shortly.
+              Award categories and details for IAILC 2027 will be announced here shortly.
             </p>
           </div>
         </div>
@@ -653,11 +653,11 @@ function ConferencePage() {
       <Section id="conf-advisory">
         <div className="max-w-3xl mx-auto text-center reveal">
           <Eyebrow>Advisory Committee</Eyebrow>
-          <Heading className="text-3xl sm:text-4xl lg:text-5xl">
+          <SingleLineHeading className="text-3xl sm:text-4xl lg:text-4xl">
             Guided by <span className="text-gradient">Global Experts</span>
-          </Heading>
+          </SingleLineHeading>
           <p className="mt-5 text-lg text-muted-foreground">
-            Previous speakers and delegates of the AI Literacy Conclave, whose expertise and guidance shape AILC 2027.
+            Previous speakers and delegates of the AI Literacy Conclave, whose expertise and guidance shape IAILC 2027.
           </p>
         </div>
 
@@ -680,8 +680,8 @@ function ConferencePage() {
       <Section>
         <div className="relative rounded-2xl overflow-hidden reveal bg-brand-gradient shadow-card">
           <div className="relative px-6 sm:px-12 py-16 sm:py-20 text-center text-white">
-            <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-tight">
-              Be Part of AILC 2027
+            <h2 className="font-display text-4xl sm:text-4xl font-bold tracking-tight">
+              Be Part of IAILC 2027
             </h2>
             <p className="mt-5 text-lg sm:text-xl text-white/80 max-w-2xl mx-auto">
               Submit your research and join the global movement for AI literacy.
