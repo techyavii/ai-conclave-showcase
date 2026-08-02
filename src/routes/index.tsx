@@ -8,15 +8,10 @@ import {
 import { useReveal } from "@/hooks/use-reveal";
 import { NAV, ICON_TINTS, Section, Eyebrow, Heading, Navbar, Footer } from "@/components/site-chrome";
 
-import aboutImg from "@/assets/about-ai.jpg";
+import aboutImg from "@/assets/about-ai.jpeg";
 import heroBg from "@/assets/bg.png";
 import speakerPh from "@/assets/speaker-placeholder.jpg";
-import g1 from "@/assets/gallery-1.jpg";
-import g2 from "@/assets/gallery-2.jpg";
-import g3 from "@/assets/gallery-3.jpg";
-import g4 from "@/assets/gallery-4.jpg";
-import g5 from "@/assets/gallery-5.jpg";
-import g6 from "@/assets/gallery-6.jpg";
+import g1 from "@/assets/who_attend.jpeg";
 import nailoImg from "@/assets/NAILO_LOGO.png";
 import flagUK from "@/assets/flags/gb.png";
 import flagUSA from "@/assets/flags/us.png";
@@ -206,7 +201,7 @@ const WHO_SHOULD_ATTEND = [
   },
 ];
 
-const GALLERY = [g1, g2, g3, g4, g5, g6];
+// const GALLERY = [g1, g2, g3, g4, g5, g6];
 
 const SPEAKER_COUNTRIES = [
   { name: "United Kingdom", flag: flagUK },
@@ -480,9 +475,9 @@ function Speakers() {
           <div className="text-xs font-semibold uppercase tracking-wider text-ink/50">
             Speakers &amp; delegates joined us from
           </div>
-          <div className="mt-5 grid grid-cols-3 sm:grid-cols-4 gap-4">
+          <div className="mt-5 flex flex-wrap justify-center gap-4">
             {SPEAKER_COUNTRIES.map((c) => (
-              <div key={c.name} className="card-premium flex flex-col items-center gap-2 p-3">
+              <div key={c.name} className="card-premium flex flex-col items-center gap-2 p-3 w-[calc(33.333%-10.67px)] sm:w-[calc(25%-12px)]">
                 <img
                   src={c.flag}
                   alt={`${c.name} flag`}
@@ -628,11 +623,11 @@ function AwardsShowcase() {
         </p>
       </div>
 
-      <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-14 flex flex-wrap justify-center gap-5">
         {AWARD_CATEGORIES.map((award, i) => (
           <div
             key={award}
-            className="reveal card-premium relative overflow-hidden border-t-4 border-t-amber-400 p-6"
+            className="reveal card-premium relative overflow-hidden border-t-4 border-t-amber-400 p-6 w-full sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-13.34px)]"
             data-delay={i * 60}
           >
             <div className="grid h-12 w-12 place-items-center rounded-xl bg-amber-100 text-amber-600">

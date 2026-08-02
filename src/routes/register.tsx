@@ -21,21 +21,21 @@ export const Route = createFileRoute("/register")({
 function RegisterPage() {
   useReveal();
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden pt-10">
       <Navbar />
 
-      <Section className="pt-40 pb-16 text-center bg-gradient-to-b from-secondary/60 via-white to-white">
+      <Section className=" text-center bg-gradient-to-b from-secondary/60 via-white to-white">
         <Eyebrow>Registration</Eyebrow>
         <Heading>
           Let's <span className="text-gradient">Connect</span>
         </Heading>
-        <p className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground">
+        <p className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground ">
           Register your interest in AI Literacy Conclave 2027 and let us know which signature
           vertical you'd like to be part of.
         </p>
       </Section>
 
-      <Section className="pt-0 pb-12">
+      <Section className="pt-0">
         <div className="max-w-3xl mx-auto reveal">
           <RegistrationForm />
         </div>

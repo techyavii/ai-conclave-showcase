@@ -22,7 +22,7 @@ export const ICON_TINTS = [
 ];
 
 export const Section: FC<{ id?: string; className?: string; children: ReactNode }> = ({ id, className = "", children }) => (
-  <section id={id} className={`py-20 sm:py-28 ${className}`}>
+  <section id={id} className={`py-20 sm:py-20 ${className}`}>
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">{children}</div>
   </section>
 );
@@ -142,6 +142,11 @@ export function Footer() {
               A landmark international conclave advancing AI Literacy for a global generation of learners, leaders and innovators.
             </p>
             <div className="mt-6 flex items-center gap-3">
+              <span className="text-xs font-semibold uppercase tracking-wider text-white/50">Organized by</span>
+              <img src="/AFI_Logo.jpeg" alt="AFI Edutech logo" className="h-8 w-8 object-contain rounded-lg bg-white/10" />
+              <span className="text-sm font-medium text-white/80">AFI Edutech</span>
+            </div>
+            <div className="mt-6 flex items-center gap-3">
               {[Linkedin, Twitter, Instagram, Facebook, Youtube].map((I, i) => (
                 <a key={i} href="#" aria-label="social" className="grid h-10 w-10 place-items-center rounded-full bg-white/10 hover:bg-white/20 transition-colors">
                   <I className="h-4 w-4 text-white" />
@@ -169,6 +174,15 @@ export function Footer() {
                 >
                   <Mail className="h-4 w-4 shrink-0" />
                   info@ailiteracyconclave.com
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:afiedutech@gmail.com"
+                  className="flex items-center gap-2 text-white/70 hover:text-white transition-colors text-sm break-all"
+                >
+                  <Mail className="h-4 w-4 shrink-0" />
+                  afiedutech@gmail.com
                 </a>
               </li>
             </ul>

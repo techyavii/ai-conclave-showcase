@@ -90,7 +90,7 @@ export function RegistrationForm() {
   }
 
   return (
-    <form className="card-premium p-8 sm:p-12 space-y-7" onSubmit={handleSubmit} noValidate>
+    <form className="card-premium p-8 sm:p-12 space-y-7  " onSubmit={handleSubmit} noValidate>
       <div className="grid sm:grid-cols-2 gap-6">
         <TextField
           label="Name"
