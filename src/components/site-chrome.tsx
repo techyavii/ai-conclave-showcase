@@ -1,6 +1,6 @@
 import { useEffect, useState, type FC, type ReactNode } from "react";
 import {
-  Menu, X, ArrowRight,
+  Menu, X, ArrowRight, Mail,
   Linkedin, Twitter, Instagram, Facebook, Youtube,
 } from "lucide-react";
 
@@ -10,7 +10,7 @@ export const NAV = [
   { label: "Conference", href: "/conference" },
   { label: "Collaborators", href: "/#collaborations" },
   { label: "Awards", href: "/#awards" },
-  { label: "NAILO Awards", href: "/#nailo" },
+  // { label: "NAILO Awards", href: "/#nailo" },
   { label: "Sponsors & Partners", href: "/sponsors" },
 ];
 
@@ -70,11 +70,9 @@ export function Navbar() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 sm:h-20 items-center justify-between">
           <a href="/" className="flex items-center gap-2.5 shrink-0">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary">
-              <span className="font-display text-sm font-bold text-white">AC</span>
-            </span>
+            <img src="/logo.png" alt="AI Literacy Conclave logo" className="h-9 w-9 object-contain rounded-lg" />
             <span className="font-display text-lg font-bold tracking-tight text-ink">
-              AI Conclave <span className="text-gradient">2027</span>
+              AI Literacy Conclave <span className="text-gradient">2027</span>
             </span>
           </a>
           <nav className="hidden lg:flex items-center gap-7">
@@ -90,7 +88,7 @@ export function Navbar() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <a href="/#contact" onClick={(e) => handleAnchorNav(e, "/#contact")} className="hidden sm:inline-flex btn-hero btn-hero-hover">
+            <a href="/register" className="hidden sm:inline-flex btn-hero btn-hero-hover">
               Register Now <ArrowRight className="h-4 w-4" />
             </a>
             <button
@@ -117,8 +115,8 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href="/#contact"
-              onClick={(e) => { handleAnchorNav(e, "/#contact"); setOpen(false); }}
+              href="/register"
+              onClick={() => setOpen(false)}
               className="btn-hero btn-hero-hover w-full mt-2"
             >
               Register Now
@@ -137,10 +135,8 @@ export function Footer() {
         <div className="grid md:grid-cols-4 gap-10">
           <div className="md:col-span-2">
             <div className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-white/10">
-                <span className="font-display text-sm font-bold text-white">AC</span>
-              </span>
-              <span className="font-display text-xl font-bold text-white">AI Conclave <span className="text-gradient">2027</span></span>
+              <img src="/logo.png" alt="AI Literacy Conclave logo" className="h-9 w-9 object-contain rounded-lg bg-white/10" />
+              <span className="font-display text-xl font-bold text-white">AI Literacy Conclave <span className="text-gradient">2027</span></span>
             </div>
             <p className="mt-5 max-w-md text-white/70 leading-relaxed">
               A landmark international conclave advancing AI Literacy for a global generation of learners, leaders and innovators.
@@ -163,9 +159,23 @@ export function Footer() {
               ))}
             </ul>
           </div>
+          <div>
+            <h4 className="font-display text-white font-semibold">Contact</h4>
+            <ul className="mt-5 space-y-2.5">
+              <li>
+                <a
+                  href="mailto:info@ailiteracyconclave.com"
+                  className="flex items-center gap-2 text-white/70 hover:text-white transition-colors text-sm break-all"
+                >
+                  <Mail className="h-4 w-4 shrink-0" />
+                  info@ailiteracyconclave.com
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/60">
-          <p>© 2027 AI Conclave 2027. All rights reserved.</p>
+          <p>© 2027 AI Literacy Conclave 2027. All rights reserved.</p>
           <p>Advancing AI Literacy Worldwide.</p>
         </div>
       </div>

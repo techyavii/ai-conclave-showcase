@@ -9,8 +9,8 @@ import { Navbar, Footer, Section, Eyebrow, Heading, ICON_TINTS } from "@/compone
 export const Route = createFileRoute("/sponsors")({
   head: () => ({
     meta: [
-      { title: "Sponsors & Partners — AI Conclave 2027" },
-      { name: "description", content: "Sponsorship opportunities and alliance partnerships for AI Conclave 2027." },
+      { title: "Sponsors & Partners — AI Literacy Conclave 2027" },
+      { name: "description", content: "Sponsorship opportunities and alliance partnerships for AI Literacy Conclave 2027." },
     ],
   }),
   component: SponsorsPage,

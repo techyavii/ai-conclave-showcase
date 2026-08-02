@@ -1,0 +1,15 @@
+# Copy this file to .dev.vars for local development (already gitignored).
+# In production (Cloudflare/Lovable), set these as secrets/environment variables
+# in your deployment dashboard — do not commit real values.
+
+# Resend (https://resend.com) — used to email new registrations.
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+# Must be on a domain you've verified in Resend. Falls back to Resend's
+# shared test sender (onboarding@resend.dev) if unset, which only works
+# reliably once you've verified your own sending domain.
+RESEND_FROM_EMAIL=AI Literacy Conclave 2027 <registrations@ailiteracyconclave.com>
+# Where registration notifications are sent. Defaults to info@ailiteracyconclave.com if unset.
+REGISTRATION_NOTIFY_EMAIL=info@ailiteracyconclave.com
+
+# Google Apps Script Web App URL (see scripts/registration-sheet.gs for the script to deploy).
+REGISTRATION_SHEET_WEBHOOK_URL=https://script.google.com/macros/s/XXXXXXXX/exec

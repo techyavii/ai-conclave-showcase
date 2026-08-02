@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { type FC } from "react";
 import {
-  Calendar, MapPin, Mail, Phone, ArrowRight,
+  Calendar, MapPin, ArrowRight,
   Rocket, GraduationCap, Award, BookOpen, Package, Building2, Newspaper, Trophy, Lightbulb, Landmark,
   Users, Globe2, Network, Presentation, ChevronRight,
   Check,
@@ -31,9 +30,9 @@ import flagUAE from "@/assets/flags/ae.png";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AI Conclave 2027 — AI Literacy Summit | 28 March 2027" },
-      { name: "description", content: "AI Conclave 2027 unites global universities, industry pioneers and innovators for an international conclave on AI Literacy on 28th March 2027." },
-      { property: "og:title", content: "AI Conclave 2027 — AI Literacy Summit" },
+      { title: "AI Literacy Conclave 2027 — AI Literacy Conclave | 28 March 2027" },
+      { name: "description", content: "AI Literacy Conclave 2027 unites global universities, industry pioneers and innovators for an international conclave on AI Literacy on 28th March 2027." },
+      { property: "og:title", content: "AI Literacy Conclave 2027 — AI Literacy Conclave" },
       { property: "og:description", content: "A premier international AI Literacy conclave — speakers from Cardiff Metropolitan, Goldsmiths, Piraeus, USF, Leicester, Essex, MAHE and more." },
     ],
   }),
@@ -223,7 +222,7 @@ const VERTICALS = [
   {
     title: "International AI Literacy Conference (AILC 2027)",
     icon: Presentation,
-    description: "A national conference dedicated to advancing AI literacy, AI education, responsible AI and future-ready learning.",
+    description: "An International conference dedicated to advancing AI literacy, AI education, responsible AI and future-ready learning.",
     itemsLabel: "Featuring",
     items: [
       "Global Thought Leadership",
@@ -347,10 +346,9 @@ function Home() {
       <WhyAttend />
       {/* <Partners /> */}
       <Nailo />
-      <Events />
+      {/* <Events /> */}
       {/* <Gallery /> */}
       <CTA />
-      {/* <Contact /> */}
       <Footer />
     </div>
   );
@@ -370,14 +368,14 @@ function Hero() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
         <div className="max-w-3xl animate-reveal">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-1.5 text-xs sm:text-sm font-medium text-ink/80 shadow-card">
-            International AI Literacy Summit
-          </span>
+          {/* <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-1.5 text-xs sm:text-sm font-medium text-ink/80 shadow-card">
+            International AI Literacy Conclave
+          </span> */}
           <h1 className="mt-6 font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight text-ink">
             <span className="text-gradient">AI Literacy Conclave 2027</span>
           </h1>
-          <p className="mt-5 text-lg sm:text-xl font-medium text-ink/70">
-            AI Literacy for All: Empowering Minds, Enabling Futures
+          <p className="mt-5 text-lg sm:text-2xl font-medium text-blue-950">
+            AI Literacy for All: Empowering Minds Enabling Futures
           </p>
           <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-border bg-white px-5 py-2.5 text-ink shadow-card">
             <Calendar className="h-4 w-4 text-violet" />
@@ -387,14 +385,14 @@ function Hero() {
             <MapPin className="h-4 w-4 text-violet" />
             <span className="text-sm sm:text-base font-medium">Radisson Blu, Dwarka, New Delhi (Tentative Venue)</span>
           </div>
-          <p className="mt-8 max-w-xl text-base sm:text-lg text-muted-foreground leading-relaxed">
+          <p className="mt-8 max-w-xl text-base sm:text-lg text-muted-foreground text-justify leading-relaxed">
             Artificial Intelligence is reshaping every aspect of modern life — from
             education, healthcare, finance and governance to manufacturing, agriculture,
             creativity and scientific research. As AI becomes a foundational technology
             of the future, AI literacy is no longer optional — it is an essential life skill.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a href="#contact" className="btn-hero btn-hero-hover">
+            <a href="/register" className="btn-hero btn-hero-hover">
               Register Now <ArrowRight className="h-4 w-4" />
             </a>
             <a href="#about" className="btn-ghost-navy">
@@ -461,7 +459,7 @@ function Speakers() {
   return (
     <Section id="speakers" className="bg-gradient-to-b from-white to-primary/5">
       <div className="text-center max-w-3xl mx-auto reveal">
-        <Eyebrow>Previous Delegates & Speakers</Eyebrow>
+        {/* <Eyebrow>Previous Delegates & Speakers</Eyebrow> */}
         <Heading>Global <span className="text-gradient"> Leading Experts</span> from Our Past Events</Heading>
       </div>
 
@@ -470,7 +468,7 @@ function Speakers() {
           <div className="rounded-2xl overflow-hidden border border-border shadow-card">
             <img
               src="/AI_Conclave_Collage.png"
-              alt="Highlights and moments from past AI Conclave events"
+              alt="Highlights and moments from past AI Literacy Conclave events"
               loading="lazy"
               className="w-full h-auto object-cover"
             />
@@ -530,7 +528,7 @@ function Collaborations() {
   return (
     <Section id="collaborations">
       <div className="max-w-3xl mx-auto text-center reveal">
-        <Eyebrow>Previous Collaborations</Eyebrow>
+        <Eyebrow>Past Events Collaborations</Eyebrow>
 
         <Heading>
           Trusted by{" "}
@@ -539,7 +537,7 @@ function Collaborations() {
 
         <p className="mt-4 text-muted-foreground">
           Proud to have collaborated with leading organizations, universities,
-          and technology partners across hackathons, conferences, and research
+          and technology partners across hackathons, conferencesand research
           initiatives.
         </p>
       </div>
@@ -654,9 +652,10 @@ function WhoShouldAttend() {
   return (
     <Section id="who-should-attend">
       <div className="max-w-3xl mx-auto text-center reveal">
-        <Eyebrow>Who Should Attend?</Eyebrow>
+        <Eyebrow>Built for the <span className="text-gradient">Entire AI Ecosystem</span></Eyebrow>
         <Heading>
-          Built for the <span className="text-gradient">Entire AI Ecosystem</span>
+          Who Should Attend?
+          
         </Heading>
         <p className="mt-4 text-lg text-muted-foreground">
           The conclave welcomes participants from across the AI ecosystem.
@@ -666,7 +665,7 @@ function WhoShouldAttend() {
       <div className="mt-14 grid lg:grid-cols-[0.9fr_1.1fr] gap-12 items-center">
         <div className="reveal-left relative lg:sticky lg:top-28">
           <div className="relative rounded-2xl overflow-hidden shadow-card border border-border">
-            <img src={g1} alt="Delegates at AI Conclave" loading="lazy" width={1200} height={900} className="w-full h-auto object-cover" />
+            <img src={g1} alt="Delegates at AI Literacy Conclave" loading="lazy" width={1200} height={900} className="w-full h-auto object-cover" />
           </div>
         </div>
 
@@ -787,7 +786,7 @@ function Partners() {
 //                 <div className="min-w-0">
 //                   <div className="text-xs uppercase tracking-widest text-white/80 font-semibold">Special Announcement</div>
 //                   <h3 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
-//                     Nailo Award Ceremony will be held during AI Conclave 2027
+//                     Nailo Award Ceremony will be held during AI Literacy Conclave 2027
 //                   </h3>
 //                 </div>
 //               </div>
@@ -889,7 +888,7 @@ function Events() {
   return (
     <Section id="events">
       <div className="text-center max-w-3xl mx-auto reveal">
-        <Eyebrow>Events at AI Conclave</Eyebrow>
+        <Eyebrow>Events at AI Literacy Conclave</Eyebrow>
         <Heading>Nine Signature <span className="text-gradient">Experiences</span></Heading>
         <p className="mt-5 text-lg text-muted-foreground">
           From launches and showcases to global awards — a day designed for maximum impact.
@@ -917,10 +916,10 @@ function WhyAttend() {
   return (
     <Section className="bg-muted/40">
       <div className="text-center max-w-3xl mx-auto reveal">
-        <Eyebrow>Why Attend</Eyebrow>
-        <Heading>An Investment in <span className="text-gradient">Your Future</span></Heading>
+        <Eyebrow>An Investment in <span className="text-gradient">Your Future</span></Eyebrow>
+        <Heading>Why Attend?</Heading>
         <p className="mt-5 text-lg text-muted-foreground">
-          Seven compelling reasons to be part of AI Conclave 2027.
+          Seven compelling reasons to be part of AI Literacy Conclave 2027.
         </p>
       </div>
       <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -978,12 +977,12 @@ function CTA() {
       <div className="relative rounded-2xl overflow-hidden reveal bg-brand-gradient shadow-card">
         <div className="relative px-6 sm:px-12 py-16 sm:py-20 text-center text-white">
           <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-tight">
-            Join AI Conclave 2027
+            Join AI Literacy Conclave 2027
           </h2>
           <p className="mt-5 text-lg sm:text-xl text-white/80 max-w-2xl mx-auto">
             Be a part of the future of AI Literacy
           </p>
-          <a href="#contact" className="mt-10 inline-flex items-center gap-2 rounded-full bg-white text-primary font-semibold px-8 py-4 hover:-translate-y-1 transition-transform">
+          <a href="/register" className="mt-10 inline-flex items-center gap-2 rounded-full bg-white text-primary font-semibold px-8 py-4 hover:-translate-y-1 transition-transform">
             Register Now <ArrowRight className="h-5 w-5" />
           </a>
         </div>
@@ -991,80 +990,4 @@ function CTA() {
     </Section>
   );
 }
-
-/* ---------------- Contact ---------------- */
-// function Contact() {
-//   return (
-//     <Section id="contact" className="bg-gradient-to-b from-primary/5 to-white">
-//       <div className="text-center max-w-3xl mx-auto reveal">
-//         <Eyebrow>Contact</Eyebrow>
-//         <Heading>Let's <span className="text-gradient">Connect</span></Heading>
-//       </div>
-//       <div className="mt-14 grid lg:grid-cols-[1fr_1.2fr] gap-10">
-//         <div className="reveal-left space-y-5">
-//           {[
-//             { icon: MapPin, label: "Location", value: "AI Conclave 2027 Venue, India" },
-//             { icon: Calendar, label: "Event Date", value: "28th March 2027" },
-//             { icon: Mail, label: "Email", value: "info@aiconclave2027.com" },
-//             { icon: Phone, label: "Phone", value: "+91 00000 00000" },
-//           ].map((c) => (
-//             <div key={c.label} className="card-premium p-5 flex items-start gap-4">
-//               <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-gradient shadow-glow">
-//                 <c.icon className="h-5 w-5 text-white" />
-//               </div>
-//               <div className="min-w-0">
-//                 <div className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">{c.label}</div>
-//                 <div className="mt-1 font-medium text-ink">{c.value}</div>
-//               </div>
-//             </div>
-//           ))}
-//           <div className="rounded-2xl overflow-hidden border border-primary/10 shadow-card">
-//             <iframe
-//               title="Map"
-//               src="https://www.openstreetmap.org/export/embed.html?bbox=77.5%2C12.9%2C77.6%2C13.0&layer=mapnik"
-//               className="w-full h-64 border-0"
-//               loading="lazy"
-//             />
-//           </div>
-//         </div>
-
-//         <form
-//           className="reveal-right card-premium p-8 space-y-5"
-//           onSubmit={(e) => { e.preventDefault(); alert("Thanks — we'll be in touch shortly."); }}
-//         >
-//           <div className="grid sm:grid-cols-2 gap-5">
-//             <Field label="Full Name" placeholder="Jane Doe" />
-//             <Field label="Email" placeholder="you@company.com" type="email" />
-//           </div>
-//           <div className="grid sm:grid-cols-2 gap-5">
-//             <Field label="Phone" placeholder="+91 00000 00000" />
-//             <Field label="Organization" placeholder="Your institution" />
-//           </div>
-//           <div>
-//             <label className="text-sm font-semibold text-ink">Message</label>
-//             <textarea
-//               rows={5}
-//               placeholder="Tell us how you'd like to participate…"
-//               className="mt-2 w-full rounded-xl border border-primary/15 bg-white px-4 py-3 text-ink placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-violet transition"
-//             />
-//           </div>
-//           <button type="submit" className="btn-hero btn-hero-hover w-full">
-//             Send Message <ArrowRight className="h-4 w-4" />
-//           </button>
-//         </form>
-//       </div>
-//     </Section>
-//   );
-// }
-
-const Field: FC<{ label: string; placeholder: string; type?: string }> = ({ label, placeholder, type = "text" }) => (
-  <div>
-    <label className="text-sm font-semibold text-ink">{label}</label>
-    <input
-      type={type}
-      placeholder={placeholder}
-      className="mt-2 w-full rounded-xl border border-primary/15 bg-white px-4 py-3 text-ink placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-violet transition"
-    />
-  </div>
-);
 

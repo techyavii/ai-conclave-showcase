@@ -59,7 +59,7 @@ function Nailo() {
     },
     {
       title: "Award Ceremony",
-      value: "AI Conclave 2027",
+      value: "AI Literacy Conclave 2027",
       icon: Trophy,
     },
   ];
@@ -99,7 +99,7 @@ function Nailo() {
           <p className="mt-6 text-lg leading-8 text-white/75">
             The National AI Literacy Olympiad (NAILO) is an AI literacy
             initiative that empowers students with computational thinking,
-            artificial intelligence awareness, responsible AI practices, and
+            artificial intelligence awareness, responsible AI practicesand
             future-ready skills. The programme is academically collaborated
             with <strong>Goldsmiths, University of London</strong> and aligns
             with the vision of India's <strong>National Education Policy
@@ -226,7 +226,7 @@ function Nailo() {
               NAILO directly supports the objectives of India's National
               Education Policy 2020 by promoting AI literacy, critical
               thinking, innovation, ethics, multidisciplinary learning,
-              technology integration, and career readiness.
+              technology integrationand career readiness.
             </p>
           </div>
 
@@ -261,7 +261,7 @@ function Nailo() {
 
                   <p className="mt-3 max-w-2xl text-white/85">
                     Winners of the National AI Literacy Olympiad will be
-                    felicitated during <strong>AI Conclave 2027</strong>,
+                    felicitated during <strong>AI Literacy Conclave 2027</strong>,
                     celebrating excellence in Artificial Intelligence,
                     innovation and computational thinking.
                   </p>
