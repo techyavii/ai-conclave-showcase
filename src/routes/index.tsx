@@ -1,16 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState, type FC, type ReactNode } from "react";
+import { type FC } from "react";
 import {
-  Menu, X, Sparkles, Calendar, MapPin, Mail, Phone, ArrowRight, ArrowUpRight,
-  Rocket, GraduationCap, Award, BookOpen, Package, Building2, Newspaper, Trophy, Lightbulb,
-  Users, Globe2, Network, Presentation, Brain, Star, ChevronRight,
-  Linkedin, Twitter, Instagram, Facebook, Youtube,
+  Calendar, MapPin, Mail, Phone, ArrowRight,
+  Rocket, GraduationCap, Award, BookOpen, Package, Building2, Newspaper, Trophy, Lightbulb, Landmark,
+  Users, Globe2, Network, Presentation, ChevronRight,
   Check,
 } from "lucide-react";
 import { useReveal } from "@/hooks/use-reveal";
+import { NAV, ICON_TINTS, Section, Eyebrow, Heading, Navbar, Footer } from "@/components/site-chrome";
 
-import heroBg from "@/assets/hero-ai.jpg";
 import aboutImg from "@/assets/about-ai.jpg";
+import heroBg from "@/assets/bg.png";
 import speakerPh from "@/assets/speaker-placeholder.jpg";
 import g1 from "@/assets/gallery-1.jpg";
 import g2 from "@/assets/gallery-2.jpg";
@@ -19,7 +19,13 @@ import g4 from "@/assets/gallery-4.jpg";
 import g5 from "@/assets/gallery-5.jpg";
 import g6 from "@/assets/gallery-6.jpg";
 import nailoImg from "@/assets/NAILO_LOGO.png";
-import nepImg from "@/assets/NEP_Alignment.png";
+import flagUK from "@/assets/flags/gb.png";
+import flagUSA from "@/assets/flags/us.png";
+import flagGreece from "@/assets/flags/gr.png";
+import flagTurkey from "@/assets/flags/tr.png";
+import flagPeru from "@/assets/flags/pe.png";
+import flagRomania from "@/assets/flags/ro.png";
+import flagUAE from "@/assets/flags/ae.png";
 
 
 export const Route = createFileRoute("/")({
@@ -35,17 +41,6 @@ export const Route = createFileRoute("/")({
 });
 
 /* ---------------- Data ---------------- */
-const NAV = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Speakers", href: "#speakers" },
-  { label: "Collaborations", href: "#collaborations" },
-  { label: "Industry Partners", href: "#partners" },
-  { label: "NAILO", href: "#nailo" },
-  { label: "Events", href: "#events" },
-  // { label: "Contact", href: "#contact" },
-];
-
 const delegateImage = (filename: string) => `/delegates/${filename}`;
 
 const SPEAKERS = [
@@ -170,15 +165,171 @@ const EVENTS = [
 ];
 
 const WHY = [
-  { icon: Users, title: "Global Community", desc: "Meet 1,000+ delegates from leading universities and enterprises across five continents." },
-  { icon: Presentation, title: "World-Class Speakers", desc: "Learn directly from professors, researchers and industry leaders shaping the future of AI." },
-  { icon: Network, title: "High-Impact Networking", desc: "Curated round-tables, receptions and matchmaking with investors, academia and enterprise." },
-  { icon: Brain, title: "AI Literacy at Scale", desc: "Practical frameworks to bring AI literacy into classrooms, companies and communities." },
-  { icon: Trophy, title: "Awards & Recognition", desc: "Celebrate excellence through the AI Literacy Global Awards and Nailo Award Ceremony." },
-  { icon: Globe2, title: "International Exposure", desc: "Be seen by a global audience with press coverage, publications and media features." },
+  { icon: Presentation, title: "Engage with Leading AI Experts", desc: "Learn from globally recognized AI researchers, educators, policymakers and technology leaders through keynote sessions, panel discussions and expert talks." },
+  { icon: GraduationCap, title: "Exclusive Opportunities for Students", desc: "Students gain exposure to AI careers, emerging technologies, innovation showcases, competitions, mentorship opportunities and interactions with leading experts." },
+  { icon: Network, title: "Collaborations Between Industry and Academia", desc: "Build strategic partnerships that accelerate innovation, research, internships, curriculum development, product adoption and talent development." },
+  { icon: Users, title: "High-Impact Networking with Industry Leaders", desc: "Connect with decision-makers, founders, investors, educators, researchers and policymakers to explore collaborations, partnerships and new business opportunities." },
+  { icon: Lightbulb, title: "Discover Emerging AI Innovations", desc: "Experience cutting-edge AI products, startup solutions, research breakthroughs and next-generation technologies from across the AI ecosystem." },
+  { icon: Building2, title: "Showcase Your Organization", desc: "Promote your products, services, research, innovations or institutional initiatives before a highly engaged audience of AI professionals and decision-makers." },
+  { icon: Trophy, title: "Recognition and Visibility", desc: "Gain national recognition through prestigious awards, speaking opportunities, exhibitions and strategic partnerships." },
+];
+
+const WHO_SHOULD_ATTEND = [
+  {
+    title: "Academia",
+    icon: GraduationCap,
+    items: ["School Leaders", "Principals", "Teachers", "Faculty Members", "Researchers", "Universities", "Colleges", "Training Institutions"],
+  },
+  {
+    title: "Students",
+    icon: Users,
+    items: ["School Students", "Undergraduate Students", "Postgraduate Students", "Doctoral Scholars", "AI Enthusiasts"],
+  },
+  {
+    title: "Industry",
+    icon: Building2,
+    items: ["Technology Companies", "AI Solution Providers", "Product Companies", "IT Organizations", "Corporate Innovation Teams", "HR and Learning Leaders"],
+  },
+  {
+    title: "Startup Ecosystem",
+    icon: Rocket,
+    items: ["AI Startups", "Entrepreneurs", "Incubators", "Accelerators", "Investors", "Venture Capital Firms"],
+  },
+  {
+    title: "Government & Public Sector",
+    icon: Landmark,
+    items: ["Policymakers", "Government Departments", "Skill Development Agencies", "Innovation Missions"],
+  },
+  {
+    title: "Others",
+    icon: Network,
+    items: ["NGOs", "Publishers", "EdTech Companies", "AI Communities", "Consultants", "International Delegates"],
+  },
 ];
 
 const GALLERY = [g1, g2, g3, g4, g5, g6];
+
+const SPEAKER_COUNTRIES = [
+  { name: "United Kingdom", flag: flagUK },
+  { name: "United States", flag: flagUSA },
+  { name: "Greece", flag: flagGreece },
+  { name: "Turkey", flag: flagTurkey },
+  { name: "Peru", flag: flagPeru },
+  { name: "Romania", flag: flagRomania },
+  { name: "UAE", flag: flagUAE },
+];
+
+const VERTICALS = [
+  {
+    title: "International AI Literacy Conference (AILC 2027)",
+    icon: Presentation,
+    description: "A national conference dedicated to advancing AI literacy, AI education, responsible AI and future-ready learning.",
+    itemsLabel: "Featuring",
+    items: [
+      "Global Thought Leadership",
+      "Research & Academic Excellence",
+      "AI Literacy & Education",
+      "Innovation & Industry",
+      "Competitions & Challenges",
+      "Training & Professional Development",
+      "Networking & Community",
+      "Exhibition & Experience Zone",
+      "Distinguished Keynote Speakers",
+      "Research Presentations",
+    ],
+  },
+  {
+    title: "AI Product Launch Arena",
+    icon: Package,
+    description: "An exclusive platform for organizations to unveil:",
+    items: [
+      "AI-powered products",
+      "Educational AI platforms",
+      "AI software and applications",
+      "AI hardware innovations",
+      "AI learning solutions",
+      "AI research tools",
+      "AI-enabled educational technologies",
+    ],
+    closing: "Launch your innovation before educators, enterprises, investors, researchers and technology leaders.",
+  },
+  {
+    title: "AI Startup & Innovation Showcase",
+    icon: Rocket,
+    description: "An exhibition dedicated to emerging AI startups and innovators.",
+    itemsLabel: "Highlights include",
+    items: [
+      "AI Startup Showcase",
+      "Innovation Demonstrations",
+      "Prototype Presentations",
+      "Student Innovation Pavilion",
+      "Incubated Startup Showcase",
+      "University Innovation Projects",
+      "AI Entrepreneurship Zone",
+      "Investor Connect Opportunities",
+    ],
+  },
+  {
+    title: "AI Book Launch & Author Forum",
+    icon: BookOpen,
+    description: "Celebrate knowledge creation through AI. Authors, researchers, educators and publishers can launch:",
+    items: [
+      "AI Books",
+      "Research Publications",
+      "Educational Resources",
+      "AI Curriculum",
+      "White Papers",
+      "AI Frameworks",
+      "Industry Reports",
+    ],
+    closing: "Meet readers, researchers, educators and industry experts while discussing the future of AI education and innovation.",
+  },
+  {
+    title: "AI Expo & Technology Exhibition",
+    icon: Building2,
+    description: "A dedicated exhibition space for:",
+    items: [
+      "AI Companies",
+      "EdTech Organizations",
+      "Technology Providers",
+      "Universities",
+      "Research Labs",
+      "Startups",
+      "Government Agencies",
+      "Innovation Centers",
+      "AI Tool Developers",
+      "AI Hardware Providers",
+    ],
+    closing: "Exhibitors can showcase their latest innovations, products, services and research to a highly targeted audience.",
+  },
+  {
+    title: "Invited Talks & Open Knowledge Platform",
+    icon: Network,
+    description: "An open platform designed for sharing transformative ideas and experiences. Invited speakers may include:",
+    items: [
+      "AI Researchers",
+      "Industry Leaders",
+      "Entrepreneurs",
+      "Policymakers",
+      "Education Leaders",
+      "Startup Founders",
+      "Investors",
+      "AI Practitioners",
+      "International Experts",
+    ],
+    closing: "Topics may range from breakthrough technologies and responsible AI to education reform, entrepreneurship and the future of work.",
+  },
+];
+
+const AWARD_CATEGORIES = [
+  "AI Education Excellence Award",
+  "AI Innovation Award",
+  "AI Startup Excellence Award",
+  "AI Research Excellence Award",
+  "Women in AI Leadership Award",
+  "AI Educator of the Year",
+  "AI Industry Leadership Award",
+];
 
 /* ---------------- Page ---------------- */
 function Home() {
@@ -190,10 +341,13 @@ function Home() {
       <About />
       <Speakers />
       <Collaborations />
-      <Partners />
+      <SignatureVerticals />
+      <AwardsShowcase />
+      <WhoShouldAttend />
+      <WhyAttend />
+      {/* <Partners /> */}
       <Nailo />
       <Events />
-      <WhyAttend />
       {/* <Gallery /> */}
       <CTA />
       {/* <Contact /> */}
@@ -202,193 +356,56 @@ function Home() {
   );
 }
 
-/* ---------------- Navbar ---------------- */
-function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled ? "glass shadow-card" : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 sm:h-20 items-center justify-between">
-          <a href="#home" className="flex items-center gap-2 shrink-0">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-gradient shadow-glow">
-              <Sparkles className="h-5 w-5 text-white" />
-            </span>
-            <span className={`font-display text-lg font-bold tracking-tight ${scrolled ? "text-ink" : "text-white"}`}>
-              AI Conclave <span className="text-gradient">2027</span>
-            </span>
-          </a>
-          <nav className="hidden lg:flex items-center gap-7">
-            {NAV.map((n) => (
-              <a
-                key={n.href}
-                href={n.href}
-                className={`text-sm font-medium transition-colors ${
-                  scrolled ? "text-ink/80 hover:text-violet" : "text-white/85 hover:text-white"
-                }`}
-              >
-                {n.label}
-              </a>
-            ))}
-          </nav>
-          <div className="flex items-center gap-2">
-            <a href="#contact" className="hidden sm:inline-flex btn-hero btn-hero-hover">
-              Register Now <ArrowRight className="h-4 w-4" />
-            </a>
-            <button
-              onClick={() => setOpen((v) => !v)}
-              className={`lg:hidden grid h-10 w-10 place-items-center rounded-full ${scrolled ? "text-ink" : "text-white"}`}
-              aria-label="Toggle menu"
-            >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
-        </div>
-      </div>
-      {open && (
-        <div className="lg:hidden glass border-t border-white/40 animate-reveal">
-          <div className="px-4 py-4 space-y-2">
-            {NAV.map((n) => (
-              <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2 text-ink/90 hover:bg-primary/5 hover:text-violet font-medium">
-                {n.label}
-              </a>
-            ))}
-            <a href="#contact" onClick={() => setOpen(false)} className="btn-hero btn-hero-hover w-full mt-2">
-              Register Now
-            </a>
-          </div>
-        </div>
-      )}
-    </header>
-  );
-}
-
 /* ---------------- Hero ---------------- */
 function Hero() {
   return (
-    <section className="relative min-h-[100svh] flex items-center bg-hero-gradient overflow-hidden pt-28 pb-20">
-      {/* Background image */}
+    <section className="relative min-h-[100svh] flex items-center overflow-hidden pt-28 pb-20">
       <img
         src={heroBg}
-        alt=""
-        aria-hidden
-        width={1920}
-        height={1200}
-        className="absolute inset-0 h-full w-full object-cover opacity-40 mix-blend-screen"
+        alt="A teacher and students exploring AI literacy in the classroom"
+        className="absolute inset-0 h-full w-full object-cover object-center"
       />
-      {/* Floating particles */}
-      <Particles />
-      {/* Grid glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_0,rgba(11,6,32,0.7)_100%)]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/50" />
+      <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full grid lg:grid-cols-[1.15fr_1fr] gap-12 items-center">
-        <div className="text-white animate-reveal">
-          <span className="inline-flex items-center gap-2 rounded-full glass-dark px-4 py-1.5 text-xs sm:text-sm font-medium text-white/90">
-            <Sparkles className="h-3.5 w-3.5 text-violet" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
+        <div className="max-w-3xl animate-reveal">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-1.5 text-xs sm:text-sm font-medium text-ink/80 shadow-card">
             International AI Literacy Summit
           </span>
-          <h1 className="mt-6 font-display text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.02] tracking-tight">
-            AI Conclave <br />
-            <span className="text-gradient">2027</span>
+          <h1 className="mt-6 font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight text-ink">
+            <span className="text-gradient">AI Literacy Conclave 2027</span>
           </h1>
-          <p className="mt-5 text-xl sm:text-2xl font-medium text-white/90">
-            AI Literacy
+          <p className="mt-5 text-lg sm:text-xl font-medium text-ink/70">
+            AI Literacy for All: Empowering Minds, Enabling Futures
           </p>
-          <div className="mt-6 inline-flex items-center gap-2 rounded-full glass-dark px-5 py-2.5 text-white/95">
+          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-border bg-white px-5 py-2.5 text-ink shadow-card">
             <Calendar className="h-4 w-4 text-violet" />
             <span className="text-sm sm:text-base font-medium">28th March 2027</span>
           </div>
-          <div className="mt-3 inline-flex items-center gap-2 rounded-full glass-dark px-5 py-2.5 text-white/95">
+          <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-border bg-white px-5 py-2.5 text-ink shadow-card">
             <MapPin className="h-4 w-4 text-violet" />
             <span className="text-sm sm:text-base font-medium">Radisson Blu, Dwarka, New Delhi (Tentative Venue)</span>
           </div>
-          <p className="mt-8 max-w-xl text-base sm:text-lg text-white/75 leading-relaxed">
-            A landmark global gathering of professors, researchers, industry pioneers,
-            innovators and students — advancing AI Literacy for the world of tomorrow.
+          <p className="mt-8 max-w-xl text-base sm:text-lg text-muted-foreground leading-relaxed">
+            Artificial Intelligence is reshaping every aspect of modern life — from
+            education, healthcare, finance and governance to manufacturing, agriculture,
+            creativity and scientific research. As AI becomes a foundational technology
+            of the future, AI literacy is no longer optional — it is an essential life skill.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a href="#contact" className="btn-hero btn-hero-hover">
               Register Now <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="#about" className="btn-ghost-light btn-ghost-light-hover">
+            <a href="#about" className="btn-ghost-navy">
               Explore More <ChevronRight className="h-4 w-4" />
             </a>
-          </div>
-        </div>
-
-        <div className="relative hidden lg:block">
-          <div className="absolute -inset-8 bg-brand-gradient rounded-full blur-3xl opacity-40 animate-pulse-glow" />
-          <div className="relative rounded-[2rem] overflow-hidden shadow-glow border border-white/20 animate-float">
-            <img src={aboutImg} alt="AI neural brain illustration" width={1200} height={1200} className="w-full h-auto" />
-          </div>
-          <div className="absolute -top-6 -left-6 glass-dark rounded-2xl px-4 py-3 text-white animate-drift">
-            <div className="text-2xl font-display font-bold text-gradient">50+</div>
-            <div className="text-xs text-white/70">Global Speakers</div>
-          </div>
-          <div className="absolute -bottom-6 -right-6 glass-dark rounded-2xl px-4 py-3 text-white animate-float">
-            <div className="text-2xl font-display font-bold text-gradient">1000+</div>
-            <div className="text-xs text-white/70">Delegates</div>
           </div>
         </div>
       </div>
     </section>
   );
 }
-
-function Particles() {
-  const dots = Array.from({ length: 30 });
-  return (
-    <div className="absolute inset-0 pointer-events-none">
-      {dots.map((_, i) => {
-        const size = Math.random() * 6 + 2;
-        const left = Math.random() * 100;
-        const top = Math.random() * 100;
-        const delay = Math.random() * 6;
-        return (
-          <span
-            key={i}
-            className="absolute rounded-full bg-white/70 blur-[1px] animate-pulse-glow"
-            style={{
-              width: size,
-              height: size,
-              left: `${left}%`,
-              top: `${top}%`,
-              animationDelay: `${delay}s`,
-              boxShadow: "0 0 12px rgba(167,139,250,0.9)",
-            }}
-          />
-        );
-      })}
-    </div>
-  );
-}
-
-/* ---------------- Section wrappers ---------------- */
-const Section: FC<{ id?: string; className?: string; children: ReactNode }> = ({ id, className = "", children }) => (
-  <section id={id} className={`py-20 sm:py-28 ${className}`}>
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">{children}</div>
-  </section>
-);
-
-const Eyebrow: FC<{ children: ReactNode }> = ({ children }) => (
-  <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 text-violet px-4 py-1.5 text-xs font-semibold uppercase tracking-wider">
-    <Sparkles className="h-3.5 w-3.5" /> {children}
-  </span>
-);
-
-const Heading: FC<{ children: ReactNode; className?: string }> = ({ children, className = "" }) => (
-  <h2 className={`mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink ${className}`}>{children}</h2>
-);
 
 /* ---------------- About ---------------- */
 function About() {
@@ -397,18 +414,23 @@ function About() {
       <div className="grid lg:grid-cols-2 gap-14 items-center">
         <div className="reveal-left">
           <Eyebrow>About</Eyebrow>
-          <Heading>The World's Premier <span className="text-gradient">AI Literacy</span> Summit</Heading>
+          <Heading>The World's Premier <span className="text-gradient">AI Literacy</span> Conclave</Heading>
           <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-            AI Conclave 2027 is a landmark international gathering that unites the brightest
-            minds in artificial intelligence — professors, researchers, industry titans,
-            innovators, startups and students — to champion AI Literacy for a rapidly
-            transforming world.
+            The AI Literacy Conclave 2027 is a premier national platform dedicated to
+            advancing AI awareness, AI literacy, responsible AI adoption, innovation,
+            entrepreneurship and collaboration among academia, industry, government,
+            startups and the education ecosystem.
           </p>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-            Over a single, immersive day, delegates from more than 20 countries will
-            explore cutting-edge research, launch new products, showcase startups,
-            celebrate global awards and forge partnerships that shape the next decade
-            of intelligent technology.
+            Bringing together educators, researchers, policymakers, AI professionals,
+            students, startups, technology companies and innovators, the conclave serves
+            as a dynamic ecosystem where ideas transform into collaborations and
+            innovations create meaningful societal impact.
+          </p>
+          <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+            The conclave also hosts the prestigious National AI Literacy Olympiad
+            (NAILO) Awards & Recognition Ceremony, celebrating excellence in AI
+            literacy, education, innovation and institutional leadership.
           </p>
           <div className="mt-8 grid grid-cols-3 gap-4">
             {[
@@ -440,12 +462,43 @@ function Speakers() {
     <Section id="speakers" className="bg-gradient-to-b from-white to-primary/5">
       <div className="text-center max-w-3xl mx-auto reveal">
         <Eyebrow>Previous Delegates & Speakers</Eyebrow>
-        <Heading>Global Minds. <span className="text-gradient">One Stage.</span></Heading>
-        <p className="mt-5 text-lg text-muted-foreground">
-          A distinguished faculty of professors, researchers and innovators from the world's leading universities.
-        </p>
+        <Heading>Global <span className="text-gradient"> Leading Experts</span> from Our Past Events</Heading>
       </div>
-      <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+      <div className="mt-14 grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-center">
+        <div className="reveal-left">
+          <div className="rounded-2xl overflow-hidden border border-border shadow-card">
+            <img
+              src="/AI_Conclave_Collage.png"
+              alt="Highlights and moments from past AI Conclave events"
+              loading="lazy"
+              className="w-full h-auto object-cover"
+            />
+          </div>
+        </div>
+
+        <div className="reveal-right">
+          
+          <div className="text-xs font-semibold uppercase tracking-wider text-ink/50">
+            Speakers &amp; delegates joined us from
+          </div>
+          <div className="mt-5 grid grid-cols-3 sm:grid-cols-4 gap-4">
+            {SPEAKER_COUNTRIES.map((c) => (
+              <div key={c.name} className="card-premium flex flex-col items-center gap-2 p-3">
+                <img
+                  src={c.flag}
+                  alt={`${c.name} flag`}
+                  loading="lazy"
+                  className="h-9 w-14 rounded object-cover border border-border shadow-card"
+                />
+                <span className="text-xs font-medium text-ink/70 text-center leading-tight">{c.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* <div className="mt-20 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {SPEAKERS.map((s, i) => (
           <div key={i} className="reveal card-premium p-6 flex flex-col items-center text-center" data-delay={i * 40}>
             <div className="relative">
@@ -467,7 +520,7 @@ function Speakers() {
             </span>
           </div>
         ))}
-      </div>
+      </div> */}
     </Section>
   );
 }
@@ -507,6 +560,132 @@ function Collaborations() {
               <span className="text-center font-display font-semibold text-ink">
                 {c.name}
               </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+/* ---------------- Signature Verticals ---------------- */
+function SignatureVerticals() {
+  return (
+    <Section id="verticals" className="bg-muted/40">
+      <div className="max-w-3xl mx-auto text-center reveal">
+        <Eyebrow>Signature Verticals</Eyebrow>
+        <Heading>
+          Six Tracks. <span className="text-gradient">One Conclave.</span>
+        </Heading>
+        <p className="mt-4 text-lg text-muted-foreground">
+          A multi-track programme spanning conference sessions, product launches,
+          startup showcases, publishing, exhibitions and open knowledge sharing.
+        </p>
+      </div>
+
+      <div className="mt-14 grid gap-6 lg:grid-cols-2">
+        {VERTICALS.map((v, i) => (
+          <div key={v.title} className="reveal card-premium p-7 sm:p-8" data-delay={i * 60}>
+            <div className={`grid h-12 w-12 place-items-center rounded-xl ${ICON_TINTS[i % ICON_TINTS.length]}`}>
+              <v.icon className="h-6 w-6" />
+            </div>
+            <h3 className="mt-5 font-display text-xl font-bold text-ink leading-snug">{v.title}</h3>
+            <p className="mt-3 text-muted-foreground leading-relaxed">{v.description}</p>
+
+            {v.itemsLabel && (
+              <div className="mt-4 text-xs font-semibold uppercase tracking-wider text-ink/50">{v.itemsLabel}</div>
+            )}
+            <ul className="mt-3 grid sm:grid-cols-2 gap-x-4 gap-y-2">
+              {v.items.map((item) => (
+                <li key={item} className="flex items-start gap-2 text-sm text-ink/80">
+                  <Check className="mt-0.5 h-4 w-4 text-violet shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            {v.closing && (
+              <p className="mt-5 text-sm text-muted-foreground italic leading-relaxed border-t border-border pt-4">
+                {v.closing}
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ---------------- Awards Showcase ---------------- */
+function AwardsShowcase() {
+  return (
+    <Section id="awards" className="bg-amber-50/40">
+      <div className="mx-auto max-w-3xl text-center reveal">
+        <Eyebrow>Awards &amp; Recognition</Eyebrow>
+        <Heading>
+          AI Literacy <span className="text-gradient">Global Awards</span>
+        </Heading>
+        <p className="mt-5 text-lg text-muted-foreground">
+          Recognizing outstanding contributions to AI education, innovation, research and societal impact.
+        </p>
+      </div>
+
+      <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {AWARD_CATEGORIES.map((award, i) => (
+          <div
+            key={award}
+            className="reveal card-premium relative overflow-hidden border-t-4 border-t-amber-400 p-6"
+            data-delay={i * 60}
+          >
+            <div className="grid h-12 w-12 place-items-center rounded-xl bg-amber-100 text-amber-600">
+              <Award className="h-6 w-6" />
+            </div>
+            <div className="mt-4 text-xs font-semibold uppercase tracking-wider text-ink/40">Award Category</div>
+            <h3 className="mt-1 text-lg font-semibold text-ink leading-snug">{award}</h3>
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ---------------- Who Should Attend ---------------- */
+function WhoShouldAttend() {
+  return (
+    <Section id="who-should-attend">
+      <div className="max-w-3xl mx-auto text-center reveal">
+        <Eyebrow>Who Should Attend?</Eyebrow>
+        <Heading>
+          Built for the <span className="text-gradient">Entire AI Ecosystem</span>
+        </Heading>
+        <p className="mt-4 text-lg text-muted-foreground">
+          The conclave welcomes participants from across the AI ecosystem.
+        </p>
+      </div>
+
+      <div className="mt-14 grid lg:grid-cols-[0.9fr_1.1fr] gap-12 items-center">
+        <div className="reveal-left relative lg:sticky lg:top-28">
+          <div className="relative rounded-2xl overflow-hidden shadow-card border border-border">
+            <img src={g1} alt="Delegates at AI Conclave" loading="lazy" width={1200} height={900} className="w-full h-auto object-cover" />
+          </div>
+        </div>
+
+        <div className="reveal-right grid sm:grid-cols-2 gap-5">
+          {WHO_SHOULD_ATTEND.map((group, i) => (
+            <div key={group.title} className="card-premium p-6">
+              <div className="flex items-center gap-3">
+                <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg ${ICON_TINTS[i % ICON_TINTS.length]}`}>
+                  <group.icon className="h-5 w-5" />
+                </div>
+                <h3 className="font-display text-base font-bold text-ink">{group.title}</h3>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <span key={item} className="rounded-full bg-secondary px-2.5 py-1 text-xs text-ink/70">
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
           ))}
         </div>
@@ -623,246 +802,83 @@ function Partners() {
 //   );
 // }
 
+const NAILO_RECOGNITION = [
+  {
+    title: "Meritorious Student Awards",
+    icon: GraduationCap,
+    items: ["National Toppers", "Rank Holders", "Top 10% Achievers"],
+  },
+  {
+    title: "NAILO Partner School Awards",
+    icon: Building2,
+    items: ["Best Participation Award", "National Excellence Award", "Academic Excellence Award"],
+  },
+  {
+    title: "School Leaders & Educators",
+    icon: Presentation,
+    items: ["Visionary Principal Award", "Outstanding Coordinator Award"],
+  },
+];
+
 function Nailo() {
-  const infoCards = [
-    {
-      title: "Academic Collaborator",
-      value: "Goldsmiths, University of London",
-      icon: GraduationCap,
-    },
-    {
-      title: "Examination Date",
-      value: "20 December 2026",
-      icon: Calendar,
-    },
-    {
-      title: "Aligned With",
-      value: "National Education Policy (NEP) 2020",
-      icon: Award,
-    },
-    {
-      title: "Award Ceremony",
-      value: "AI Conclave 2027",
-      icon: Trophy,
-    },
-  ];
-
-  const junior = [
-    "Computational Logic & Reasoning",
-    "AI & Technology Awareness",
-    "Creativity & Prompt Thinking",
-    "Achiever's Section",
-  ];
-
-  const senior = [
-    "Computational Thinking & Algorithmic Logic",
-    "Applied Artificial Intelligence",
-    "AI Ethics & Responsible Technology",
-    "Achiever's Section",
-  ];
-
   return (
-    <section id="nailo" className="py-20 sm:py-28 relative overflow-hidden">
-      <div className="absolute inset-0 bg-hero-gradient" />
-
-      <Particles />
-
+    <section id="nailo" className="py-20 sm:py-28 relative bg-muted/40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center reveal">
-          <span className="inline-flex items-center gap-2 rounded-full glass-dark px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white/90">
-            <Sparkles className="h-4 w-4 text-violet" />
-            National AI Literacy Olympiad
-          </span>
+          <Eyebrow>National AI Literacy Olympiad</Eyebrow>
 
-          <h2 className="mt-5 font-display text-5xl font-bold text-white sm:text-6xl">
-            The <span className="text-gradient">NAILO</span> Initiative
+          <h2 className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink">
+            NAILO <span className="text-gradient">Awards & Recognition Ceremony</span>
           </h2>
 
-          <p className="mt-6 text-lg leading-8 text-white/75">
-            The National AI Literacy Olympiad (NAILO) is an AI literacy
-            initiative that empowers students with computational thinking,
-            artificial intelligence awareness, responsible AI practices, and
-            future-ready skills. The programme is academically collaborated
-            with <strong>Goldsmiths, University of London</strong> and aligns
-            with the vision of India's <strong>National Education Policy
-            (NEP) 2020</strong>.
+          <p className="mt-6 text-lg leading-8 text-muted-foreground">
+            The AI Literacy Conclave 2027 proudly hosts the prestigious National AI
+            Literacy Olympiad (NAILO) Awards Ceremony, honouring exceptional
+            achievements in AI literacy across schools nationwide.
           </p>
         </div>
 
-        {/* Hero */}
-        <div className="mt-16 grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
+        <div className="mt-16 grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="reveal-left">
-            <div className="overflow-hidden rounded-[2rem] border border-white/10 shadow-glow">
-              <img
-                src={nailoImg}
-                alt="NAILO"
-                className="w-full object-cover"
-              />
+            <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-card p-10">
+              <img src={nailoImg} alt="NAILO" className="w-full object-contain" />
             </div>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 reveal-right">
-            {infoCards.map((card, index) => (
-              <div
-                key={index}
-                className="glass-dark rounded-3xl p-6 hover-lift"
-              >
-                <div className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-gradient shadow-glow">
-                  <card.icon className="h-7 w-7 text-white" />
-                </div>
+          <div className="reveal-right">
+            <div className="text-xs font-semibold uppercase tracking-wider text-ink/50">
+              Recognition will be presented to
+            </div>
 
-                <h3 className="mt-5 text-lg font-semibold text-white">
-                  {card.title}
-                </h3>
-
-                <p className="mt-2 text-white/70">{card.value}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Syllabus */}
-        <div className="mt-24 reveal">
-          <div className="text-center">
-            <h3 className="font-display text-4xl font-bold text-white">
-              Olympiad Syllabus
-            </h3>
-
-            <p className="mt-3 text-white/70">
-              Designed to develop AI literacy, computational thinking and
-              responsible innovation.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-8 lg:grid-cols-2">
-            {/* Junior */}
-            <div className="glass-dark rounded-3xl p-8">
-              <div className="flex items-center gap-3">
-                <BookOpen className="h-8 w-8 text-violet" />
-
-                <h4 className="text-2xl font-bold text-white">
-                  Junior Olympiad
-                </h4>
-              </div>
-
-              <div className="mt-8 space-y-5">
-                {junior.map((item, index) => (
-                  <div
-                    key={index}
-                    className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4"
-                  >
-                    <Check className="mt-0.5 h-5 w-5 text-violet shrink-0" />
-
-                    <div>
-                      <div className="text-sm text-white/50">
-                        Section {String.fromCharCode(65 + index)}
-                      </div>
-
-                      <div className="font-medium text-white">{item}</div>
+            <div className="mt-4 space-y-5">
+              {NAILO_RECOGNITION.map((group, index) => (
+                <div key={group.title} className="card-premium p-6">
+                  <div className="flex items-center gap-3">
+                    <div className={`grid h-11 w-11 shrink-0 place-items-center rounded-lg ${ICON_TINTS[index % ICON_TINTS.length]}`}>
+                      <group.icon className="h-5 w-5" />
                     </div>
+                    <h3 className="text-lg font-semibold text-ink">{group.title}</h3>
                   </div>
-                ))}
-              </div>
-            </div>
 
-            {/* Senior */}
-            <div className="glass-dark rounded-3xl p-8">
-              <div className="flex items-center gap-3">
-                <BookOpen className="h-8 w-8 text-violet" />
-
-                <h4 className="text-2xl font-bold text-white">
-                  Senior Olympiad
-                </h4>
-              </div>
-
-              <div className="mt-8 space-y-5">
-                {senior.map((item, index) => (
-                  <div
-                    key={index}
-                    className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4"
-                  >
-                    <Check className="mt-0.5 h-5 w-5 text-violet shrink-0" />
-
-                    <div>
-                      <div className="text-sm text-white/50">
-                        Section {String.fromCharCode(65 + index)}
-                      </div>
-
-                      <div className="font-medium text-white">{item}</div>
-                    </div>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span key={item} className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-ink/70">
+                        <Check className="h-3 w-3 text-violet" />
+                        {item}
+                      </span>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* NEP */}
-        <div className="mt-24 reveal">
-          <div className="text-center">
-            <h3 className="font-display text-4xl font-bold text-white">
-              NAILO & NEP 2020
-            </h3>
-
-            <p className="mt-4 max-w-3xl mx-auto text-white/70">
-              NAILO directly supports the objectives of India's National
-              Education Policy 2020 by promoting AI literacy, critical
-              thinking, innovation, ethics, multidisciplinary learning,
-              technology integration, and career readiness.
-            </p>
-          </div>
-
-          <div className="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white shadow-glow">
-            <img
-              src={nepImg}
-              alt="NAILO supports NEP 2020"
-              className="w-full"
-            />
-          </div>
-        </div>
-
-        {/* Award Banner */}
-        <div className="mt-24 reveal">
-          <div className="relative overflow-hidden rounded-[2rem] bg-brand-gradient p-10 shadow-glow">
-            <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/20 blur-3xl" />
-
-            <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex gap-5">
-                <div className="grid h-16 w-16 place-items-center rounded-2xl bg-white/20">
-                  <Trophy className="h-8 w-8 text-white" />
                 </div>
-
-                <div>
-                  <div className="text-sm uppercase tracking-widest text-white/80">
-                    Special Announcement
-                  </div>
-
-                  <h3 className="mt-2 text-3xl font-bold text-white">
-                    NAILO Award Ceremony
-                  </h3>
-
-                  <p className="mt-3 max-w-2xl text-white/85">
-                    Winners of the National AI Literacy Olympiad will be
-                    felicitated during <strong>AI Conclave 2027</strong>,
-                    celebrating excellence in Artificial Intelligence,
-                    innovation and computational thinking.
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href="https://www.nailolympiad.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-ghost-light flex items-center gap-2 !bg-white !text-primary"
-              >
-                Explore Official Website
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+              ))}
             </div>
           </div>
         </div>
+
+        <p className="mt-14 max-w-3xl mx-auto text-center text-muted-foreground reveal">
+          The ceremony celebrates schools, educators and students driving AI
+          literacy and future-ready education across the country.
+        </p>
       </div>
     </section>
   );
@@ -881,16 +897,13 @@ function Events() {
       </div>
       <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {EVENTS.map((e, i) => (
-          <div key={i} className="reveal card-premium p-7 group relative overflow-hidden" data-delay={i * 60}>
-            <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-brand-gradient blur-3xl opacity-0 group-hover:opacity-30 transition-opacity duration-500" />
-            <div className="relative">
-              <div className="grid h-14 w-14 place-items-center rounded-2xl bg-primary/10 group-hover:bg-brand-gradient transition-all duration-500 shadow-card">
-                <e.icon className="h-7 w-7 text-violet group-hover:text-white transition-colors" />
-              </div>
-              <h3 className="mt-6 font-display text-xl font-bold text-ink">{e.title}</h3>
-              <div className="mt-4 flex items-center gap-2 text-sm text-violet font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-                Learn more <ArrowRight className="h-4 w-4" />
-              </div>
+          <div key={i} className="reveal card-premium p-7" data-delay={i * 60}>
+            <div className={`grid h-14 w-14 place-items-center rounded-xl ${ICON_TINTS[i % ICON_TINTS.length]}`}>
+              <e.icon className="h-7 w-7" />
+            </div>
+            <h3 className="mt-6 font-display text-xl font-bold text-ink">{e.title}</h3>
+            <div className="mt-4 flex items-center gap-2 text-sm text-violet font-medium">
+              Learn more <ArrowRight className="h-4 w-4" />
             </div>
           </div>
         ))}
@@ -902,19 +915,19 @@ function Events() {
 /* ---------------- Why Attend ---------------- */
 function WhyAttend() {
   return (
-    <Section className="bg-gradient-to-b from-white to-primary/5">
+    <Section className="bg-muted/40">
       <div className="text-center max-w-3xl mx-auto reveal">
         <Eyebrow>Why Attend</Eyebrow>
         <Heading>An Investment in <span className="text-gradient">Your Future</span></Heading>
         <p className="mt-5 text-lg text-muted-foreground">
-          Six compelling reasons to be part of AI Conclave 2027.
+          Seven compelling reasons to be part of AI Conclave 2027.
         </p>
       </div>
       <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {WHY.map((w, i) => (
           <div key={i} className="reveal card-premium p-7" data-delay={i * 70}>
-            <div className="grid h-12 w-12 place-items-center rounded-xl bg-brand-gradient shadow-glow">
-              <w.icon className="h-6 w-6 text-white" />
+            <div className={`grid h-12 w-12 place-items-center rounded-xl ${ICON_TINTS[i % ICON_TINTS.length]}`}>
+              <w.icon className="h-6 w-6" />
             </div>
             <h3 className="mt-5 font-display text-xl font-bold text-ink">{w.title}</h3>
             <p className="mt-3 text-muted-foreground leading-relaxed">{w.desc}</p>
@@ -961,21 +974,16 @@ function WhyAttend() {
 /* ---------------- CTA ---------------- */
 function CTA() {
   return (
-    <Section className="relative overflow-hidden">
-      <div className="relative rounded-[2rem] overflow-hidden reveal">
-        <div className="absolute inset-0 bg-brand-gradient" />
-        <Particles />
-        <div className="absolute -top-20 -left-20 h-80 w-80 rounded-full bg-white/20 blur-3xl" />
-        <div className="absolute -bottom-20 -right-20 h-80 w-80 rounded-full bg-violet/40 blur-3xl" />
-        <div className="relative px-6 sm:px-12 py-16 sm:py-24 text-center text-white">
-          <Star className="mx-auto h-8 w-8 text-white/80" />
-          <h2 className="mt-4 font-display text-4xl sm:text-6xl font-bold tracking-tight">
+    <Section>
+      <div className="relative rounded-2xl overflow-hidden reveal bg-brand-gradient shadow-card">
+        <div className="relative px-6 sm:px-12 py-16 sm:py-20 text-center text-white">
+          <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-tight">
             Join AI Conclave 2027
           </h2>
-          <p className="mt-5 text-lg sm:text-xl text-white/85 max-w-2xl mx-auto">
+          <p className="mt-5 text-lg sm:text-xl text-white/80 max-w-2xl mx-auto">
             Be a part of the future of AI Literacy
           </p>
-          <a href="#contact" className="mt-10 inline-flex items-center gap-2 rounded-full bg-white text-primary font-semibold px-8 py-4 shadow-glow hover:-translate-y-1 hover:shadow-2xl transition-all">
+          <a href="#contact" className="mt-10 inline-flex items-center gap-2 rounded-full bg-white text-primary font-semibold px-8 py-4 hover:-translate-y-1 transition-transform">
             Register Now <ArrowRight className="h-5 w-5" />
           </a>
         </div>
@@ -1060,55 +1068,3 @@ const Field: FC<{ label: string; placeholder: string; type?: string }> = ({ labe
   </div>
 );
 
-/* ---------------- Footer ---------------- */
-function Footer() {
-  return (
-    <footer className="relative bg-[#0b0620] text-white/80 pt-20 pb-10 overflow-hidden">
-      <div className="absolute inset-0 bg-hero-gradient opacity-60" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-4 gap-10">
-          <div className="md:col-span-2">
-            <div className="flex items-center gap-2">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-gradient shadow-glow">
-                <Sparkles className="h-5 w-5 text-white" />
-              </span>
-              <span className="font-display text-xl font-bold text-white">AI Conclave <span className="text-gradient">2027</span></span>
-            </div>
-            <p className="mt-5 max-w-md text-white/70 leading-relaxed">
-              A landmark international conclave advancing AI Literacy for a global generation of learners, leaders and innovators.
-            </p>
-            <div className="mt-6 flex items-center gap-3">
-              {[Linkedin, Twitter, Instagram, Facebook, Youtube].map((I, i) => (
-                <a key={i} href="#" aria-label="social" className="grid h-10 w-10 place-items-center rounded-full glass-dark hover:bg-brand-gradient transition-all hover:-translate-y-1">
-                  <I className="h-4 w-4 text-white" />
-                </a>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h4 className="font-display text-white font-semibold">Quick Links</h4>
-            <ul className="mt-5 space-y-2.5">
-              {NAV.map((n) => (
-                <li key={n.href}>
-                  <a href={n.href} className="text-white/70 hover:text-white transition-colors text-sm">{n.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          {/* <div>
-            <h4 className="font-display text-white font-semibold">Get in Touch</h4>
-            <ul className="mt-5 space-y-3 text-sm text-white/70">
-              <li className="flex items-start gap-2"><Calendar className="h-4 w-4 mt-0.5 text-violet" /> 28th March 2027</li>
-              <li className="flex items-start gap-2"><Mail className="h-4 w-4 mt-0.5 text-violet" /> info@aiconclave2027.com</li>
-              <li className="flex items-start gap-2"><Phone className="h-4 w-4 mt-0.5 text-violet" /> +91 00000 00000</li>
-            </ul>
-          </div> */}
-        </div>
-        <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/60">
-          <p>© 2027 AI Conclave 2027. All rights reserved.</p>
-          <p>Advancing AI Literacy Worldwide.</p>
-        </div>
-      </div>
-    </footer>
-  );
-}
