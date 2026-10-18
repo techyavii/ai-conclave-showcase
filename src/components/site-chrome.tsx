@@ -8,10 +8,11 @@ export const NAV = [
   { label: "Home", href: "/" },
   { label: "About", href: "/#about" },
   { label: "Conference", href: "/conference" },
-  { label: "Collaborators", href: "/#collaborations" },
-  { label: "Awards", href: "/#awards" },
+  { label: "Awards", href: "/awards" },
+  { label: "Innovation", href: "/innovations" },
+  { label: "Exhibitions", href: "/exhibitions" },
   // { label: "NAILO Awards", href: "/#nailo" },
-  { label: "Sponsors & Partners", href: "/sponsors" },
+  { label: "Sponsor & Partners", href: "/sponsors" },
 ];
 
 export const ICON_TINTS = [
@@ -102,7 +103,7 @@ export function Navbar() {
   }, []);
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 border-b transition-all duration-300 ${
+      className={`sticky top-0 inset-x-0 z-50 border-b transition-all duration-300 ${
         scrolled ? "glass shadow-card border-border" : "bg-white/70 backdrop-blur-sm border-transparent"
       }`}
     >

@@ -21,7 +21,7 @@ export const Route = createFileRoute("/register")({
 function RegisterPage() {
   useReveal();
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden pt-10">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Navbar />
 
       <Section className=" text-center bg-gradient-to-b from-secondary/60 via-white to-white">

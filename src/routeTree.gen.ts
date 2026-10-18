@@ -10,7 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AwardsRouteImport } from './routes/awards'
 import { Route as ConferenceRouteImport } from './routes/conference'
+import { Route as ExhibitionsRouteImport } from './routes/exhibitions'
+import { Route as InnovationsRouteImport } from './routes/innovations'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as SponsorsRouteImport } from './routes/sponsors'
 
@@ -19,9 +22,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AwardsRoute = AwardsRouteImport.update({
+  id: '/awards',
+  path: '/awards',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConferenceRoute = ConferenceRouteImport.update({
   id: '/conference',
   path: '/conference',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExhibitionsRoute = ExhibitionsRouteImport.update({
+  id: '/exhibitions',
+  path: '/exhibitions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InnovationsRoute = InnovationsRouteImport.update({
+  id: '/innovations',
+  path: '/innovations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -37,34 +55,68 @@ const SponsorsRoute = SponsorsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/awards': typeof AwardsRoute
   '/conference': typeof ConferenceRoute
+  '/exhibitions': typeof ExhibitionsRoute
+  '/innovations': typeof InnovationsRoute
   '/register': typeof RegisterRoute
   '/sponsors': typeof SponsorsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/awards': typeof AwardsRoute
   '/conference': typeof ConferenceRoute
+  '/exhibitions': typeof ExhibitionsRoute
+  '/innovations': typeof InnovationsRoute
   '/register': typeof RegisterRoute
   '/sponsors': typeof SponsorsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/awards': typeof AwardsRoute
   '/conference': typeof ConferenceRoute
+  '/exhibitions': typeof ExhibitionsRoute
+  '/innovations': typeof InnovationsRoute
   '/register': typeof RegisterRoute
   '/sponsors': typeof SponsorsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/conference' | '/register' | '/sponsors'
+  fullPaths:
+    | '/'
+    | '/awards'
+    | '/conference'
+    | '/exhibitions'
+    | '/innovations'
+    | '/register'
+    | '/sponsors'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/conference' | '/register' | '/sponsors'
-  id: '__root__' | '/' | '/conference' | '/register' | '/sponsors'
+  to:
+    | '/'
+    | '/awards'
+    | '/conference'
+    | '/exhibitions'
+    | '/innovations'
+    | '/register'
+    | '/sponsors'
+  id:
+    | '__root__'
+    | '/'
+    | '/awards'
+    | '/conference'
+    | '/exhibitions'
+    | '/innovations'
+    | '/register'
+    | '/sponsors'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AwardsRoute: typeof AwardsRoute
   ConferenceRoute: typeof ConferenceRoute
+  ExhibitionsRoute: typeof ExhibitionsRoute
+  InnovationsRoute: typeof InnovationsRoute
   RegisterRoute: typeof RegisterRoute
   SponsorsRoute: typeof SponsorsRoute
 }
@@ -78,11 +130,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/awards': {
+      id: '/awards'
+      path: '/awards'
+      fullPath: '/awards'
+      preLoaderRoute: typeof AwardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/conference': {
       id: '/conference'
       path: '/conference'
       fullPath: '/conference'
       preLoaderRoute: typeof ConferenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exhibitions': {
+      id: '/exhibitions'
+      path: '/exhibitions'
+      fullPath: '/exhibitions'
+      preLoaderRoute: typeof ExhibitionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/innovations': {
+      id: '/innovations'
+      path: '/innovations'
+      fullPath: '/innovations'
+      preLoaderRoute: typeof InnovationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -104,7 +177,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AwardsRoute: AwardsRoute,
   ConferenceRoute: ConferenceRoute,
+  ExhibitionsRoute: ExhibitionsRoute,
+  InnovationsRoute: InnovationsRoute,
   RegisterRoute: RegisterRoute,
   SponsorsRoute: SponsorsRoute,
 }
