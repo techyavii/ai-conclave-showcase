@@ -573,7 +573,7 @@ function AwardsPage() {
           <div className="mx-auto mt-3 h-1 w-24 rounded-full bg-amber-500" />
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
             <a
-              href="https://forms.gle/e5LEixJAap4c7fM38"
+              href="https://forms.gle/3RqYMXnVybNwZhQD6"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-lg bg-amber-600 px-8 py-3 font-semibold text-white transition hover:bg-amber-700"
