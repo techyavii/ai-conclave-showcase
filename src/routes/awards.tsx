@@ -556,7 +556,7 @@ function AwardsPage() {
             </p>
             <ul className="mt-4 list-inside list-disc space-y-2 text-muted-foreground">
               <li>A clear description of the award theme or focus area</li>
-              <li>Rationale for its relevance to CV-S3 2026 themes</li>
+              <li>Rationale for its relevance to AI Literacy Conclave 2027AI Literacy Conclave 2027 themes</li>
               <li>Evidence of achievement or contribution by the nominee</li>
             </ul>
             <p className="mt-5 leading-relaxed text-muted-foreground">
@@ -592,7 +592,7 @@ function AwardsPage() {
 
       <Section className="border-t border-ink/10 bg-amber-50/70 py-8 text-center">
         <p className="text-sm text-muted-foreground">
-          <strong className="text-ink">CV-S3 2026</strong> reaffirms its dedication to advancing
+          <strong className="text-ink">AI Literacy Conclave 2027AI Literacy Conclave 2027</strong> reaffirms its dedication to advancing
           innovation and collaboration in research and technology.
         </p>
       </Section>
